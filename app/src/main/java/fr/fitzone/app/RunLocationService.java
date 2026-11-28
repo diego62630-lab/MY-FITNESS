@@ -43,7 +43,7 @@ public class RunLocationService extends Service implements LocationListener {
         tts=new TextToSpeech(this, status -> { if(status==TextToSpeech.SUCCESS) tts.setLanguage(Locale.FRANCE); });
         createChannel();
         loadState();
-        if(active) { if(!paused) startedAt=System.currentTimeMillis()-elapsedBeforePause*1000; startForeground(9,buildNotification(paused?"Course en pause":"GPS actif · course en cours")); if(!paused) requestUpdates(); }
+        if(active) { acquireWakeLock(); if(!paused) startedAt=System.currentTimeMillis()-elapsedBeforePause*1000; startForeground(9,buildNotification(paused?"Course en pause":"GPS actif · course en cours")); if(!paused) requestUpdates(); }
     }
 
     @Override public int onStartCommand(Intent intent,int flags,int startId) {
