@@ -1,152 +1,79 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090d16">
-<title>FITZONE</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050914"><title>FITZONE</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
-:root{--bg:#090d16;--panel:#121a27;--panel2:#172233;--line:#253246;--muted:#8795a9;--white:#f5f8fc;--blue:#3688ff;--cyan:#53d9e8;--lime:#c8f36a}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--white);font-family:'DM Sans',Arial,sans-serif;min-height:100vh;padding-bottom:100px}
-button,input{font:inherit}
-.app{max-width:520px;margin:auto;padding:22px 18px 30px}
-.top{display:flex;align-items:center;justify-content:space-between;margin:5px 0 28px}
-.brand-logo{display:block;width:min(78%,310px);height:auto;max-height:76px;object-fit:contain;object-position:left center}
-.avatar{width:42px;height:42px;border-radius:15px;background:#1d2b3d;border:1px solid #33465e;display:grid;place-items:center;font-size:18px}
-.eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);font-weight:700}
-h1{font:700 29px/1.12 'Space Grotesk',sans-serif;margin:9px 0 8px;letter-spacing:-.7px}
-.sub{color:var(--muted);font-size:14px;line-height:1.5}
-.hero{margin-top:22px;padding:21px;border-radius:23px;background:linear-gradient(135deg,#183c72,#10243c 62%,#122b35);border:1px solid #31527a;position:relative;overflow:hidden}
-.hero:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #ffffff16;border-radius:50%;right:-65px;top:-65px;box-shadow:0 0 0 25px #ffffff08,0 0 0 50px #ffffff05}
-.hero-label{font-size:11px;color:#c1d9f6;letter-spacing:1.5px;text-transform:uppercase;font-weight:700}
-.hero h2{font:700 25px 'Space Grotesk',sans-serif;margin:12px 0 7px;max-width:250px}
-.hero p{font-size:13px;color:#c0d0e4;margin:0;max-width:235px;line-height:1.5}
-.primary{border:0;background:var(--lime);color:#15200a;font-weight:800;border-radius:12px;padding:13px 17px;margin-top:18px;cursor:pointer;position:relative;z-index:1}
-.section-head{display:flex;align-items:center;justify-content:space-between;margin:28px 0 13px}
-.section-head h2{font:700 18px 'Space Grotesk',sans-serif;margin:0}
-.section-head span{font-size:12px;color:var(--muted)}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-.stat{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px}
-.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}
-.stat-icon{width:29px;height:29px;border-radius:10px;background:#20344c;display:grid;place-items:center;font-size:15px}
-.value{font:700 25px 'Space Grotesk',sans-serif;margin-top:13px}
-.unit{font:500 12px 'DM Sans',sans-serif;color:var(--muted)}
-.delta{font-size:11px;color:var(--lime);margin-top:5px}
-.activity{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-.activity-card{border:1px solid var(--line);background:var(--panel);border-radius:17px;padding:16px;cursor:pointer;text-align:left;color:var(--white);min-height:135px}
-.activity-card .symbol{font-size:22px}
-.activity-card h3{font:700 15px 'Space Grotesk',sans-serif;margin:13px 0 5px}
-.activity-card p{font-size:11px;color:var(--muted);margin:0;line-height:1.45}
-.panel{display:none}.panel.active{display:block}
-.page-title{font:700 27px 'Space Grotesk',sans-serif;margin:12px 0 6px}
-.feature{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:15px}
-.feature h3{font:700 16px 'Space Grotesk',sans-serif;margin:0 0 7px}
-.feature p{font-size:13px;color:var(--muted);line-height:1.5;margin:0}
-.field{display:block;margin-top:14px;color:var(--muted);font-size:12px}
-.field input{display:block;width:100%;margin-top:7px;background:#0b121e;border:1px solid var(--line);border-radius:11px;padding:13px;color:white;outline:none}
-.action{width:100%;background:var(--blue);color:white;border:0;border-radius:12px;padding:13px;font-weight:700;margin-top:14px;cursor:pointer}
-.progress-line{height:8px;background:#263347;border-radius:20px;overflow:hidden;margin-top:12px}
-.progress-line span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:20px}
-.empty{padding:18px;text-align:center;color:var(--muted);font-size:13px}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:rgba(7,13,23,.96);backdrop-filter:blur(18px);border-top:1px solid #1d3858;display:flex;justify-content:center;z-index:5;padding:9px 10px calc(9px + env(safe-area-inset-bottom));box-shadow:0 -8px 28px #0007}
-.nav{width:100%;max-width:520px;display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
-.nav button{border:1px solid transparent;background:transparent;color:#8295ad;padding:8px 2px 7px;border-radius:14px;font-size:10px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
-.nav button b{font-size:21px;line-height:1;font-weight:600;color:inherit}
-.nav button.active{color:#56b5ff;background:linear-gradient(180deg,#12345a99,#0d2340aa);border-color:#2366a8;box-shadow:inset 0 0 14px #168bff18,0 0 12px #168bff20}
-.nav button:active{transform:scale(.97)}
-.note{font-size:11px;color:var(--muted);text-align:center;margin-top:20px}
-.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#e8f5d2;color:#18220d;padding:11px 16px;border-radius:12px;font-size:13px;font-weight:700;display:none;z-index:10;white-space:nowrap}
-@media(min-width:600px){body{padding-top:20px}.app{padding-top:30px}}
-</style>
-</head>
-<body>
-<main class="app">
-<header class="top"><img class="brand-logo" src="logo.svg" alt="FITZONE — Train, progress, reach your goals"><div class="avatar">⚡</div></header>
+:root{--bg:#050914;--panel:#0d1728;--panel2:#12213a;--line:#1d3556;--muted:#91a5c1;--white:#f5f8ff;--blue:#087cff;--cyan:#32d9ff;--green:#9cff00;--purple:#8e7bff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#12335e 0,#081326 34%,var(--bg) 72%);color:var(--white);font-family:'DM Sans',Arial,sans-serif;min-height:100vh;padding-bottom:100px}button,input{font:inherit}button{cursor:pointer}.app{max-width:520px;margin:auto;padding:17px 15px 28px}.top{height:48px;display:flex;align-items:center;justify-content:space-between;margin-bottom:19px}.brand-logo{width:205px;height:48px;object-fit:contain;object-position:left center}.profile-dot{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#244b7e,#10213b);border:1px solid #4774aa;font-size:20px;box-shadow:0 0 16px #087cff35}.eyebrow{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#7e9cbe;font-weight:800}.page-title{font:700 27px/1.12 'Space Grotesk',sans-serif;margin:7px 0}.sub{color:var(--muted);font-size:13px;line-height:1.5;margin:6px 0 15px}.panel{display:none;animation:appear .22s ease}.panel.active{display:block}@keyframes appear{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:none}}
+.hero{position:relative;overflow:hidden;border:1px solid #2369b4;border-radius:21px;padding:20px;background:linear-gradient(115deg,#102c53 0,#0c1c34 58%,#071324 100%);box-shadow:0 0 26px #087cff22,inset 0 0 24px #087cff12;min-height:174px}.hero:before{content:"";position:absolute;width:190px;height:190px;border-radius:50%;right:-42px;top:-37px;border:1px solid #3ca6ff66;box-shadow:0 0 0 14px #168bff12,0 0 0 29px #168bff0b}.hero:after{content:"⚡";position:absolute;right:30px;top:34px;font-size:83px;color:#2d9cff;opacity:.24;text-shadow:0 0 30px #168bff}.hero h2{font:700 25px/1.1 'Space Grotesk';max-width:235px;margin:12px 0 7px}.hero p{font-size:12px;color:#c0d5ef;max-width:220px;line-height:1.5;margin:0}.pill{display:inline-flex;align-items:center;gap:6px;background:#0a84ff25;border:1px solid #248cff7a;border-radius:30px;padding:6px 10px;font-size:10px;color:#a9d8ff;font-weight:700}.btn{border:0;border-radius:12px;background:linear-gradient(90deg,#087cff,#12a8ff);color:white;padding:12px 15px;font-weight:800;font-size:12px;box-shadow:0 4px 18px #087cff44}.btn.green{background:linear-gradient(90deg,#72d900,#b5ff19);color:#142000;box-shadow:0 4px 18px #9cff0033}.btn.ghost{background:#12243c;border:1px solid #31547b;box-shadow:none}.hero .btn{margin-top:15px;position:relative;z-index:1}.section-head{display:flex;justify-content:space-between;align-items:center;margin:23px 1px 12px}.section-head h2{font:700 17px 'Space Grotesk';margin:0}.section-head span{font-size:10px;color:#8da5c2}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat,.tile,.card{background:linear-gradient(145deg,#12213a,#0b1525);border:1px solid #1e3a60;border-radius:16px;box-shadow:inset 0 0 16px #1a5da00a}.stat{padding:13px}.stat-top{display:flex;justify-content:space-between;color:#9bb0ca;font-size:11px}.stat-icon{font-size:17px}.value{font:700 24px 'Space Grotesk';margin-top:10px}.unit{font:500 11px 'DM Sans';color:#8da5c2}.change{font-size:10px;color:var(--green);margin-top:4px}.tile{min-height:116px;padding:14px;text-align:left;color:white;display:block;width:100%;transition:.2s}.tile:active{transform:scale(.98)}.tile .emoji{font-size:25px}.tile h3{font:700 14px 'Space Grotesk';margin:9px 0 4px}.tile p{font-size:10px;color:#9db0ca;margin:0;line-height:1.4}.card{padding:15px;margin-top:12px}.card h3{font:700 15px 'Space Grotesk';margin:0 0 9px}.card p{font-size:12px;color:var(--muted);line-height:1.5;margin:0}.tabs{display:flex;gap:5px;padding:4px;background:#081324;border:1px solid #1a3556;border-radius:12px;margin:16px 0}.tabs button{flex:1;border:0;border-radius:9px;padding:9px 4px;background:transparent;color:#9bb0ca;font-size:10px;font-weight:700}.tabs button.active{background:linear-gradient(90deg,#087cff,#139cff);color:#fff;box-shadow:0 2px 10px #087cff55}.field{display:block;margin-top:12px;color:#9bb0ca;font-size:11px}.field input,.field select{width:100%;display:block;margin-top:6px;padding:12px;border-radius:10px;background:#071120;color:white;border:1px solid #254363;outline:none}.field input:focus,.field select:focus{border-color:#168bff;box-shadow:0 0 0 2px #168bff22}.wide{width:100%;margin-top:13px}.list-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #1c304b}.list-row:last-child{border:0}.list-row .ico{width:37px;height:37px;border-radius:11px;background:#183353;display:grid;place-items:center;font-size:18px}.list-row strong{display:block;font-size:12px}.list-row small{color:#8fa5c0;font-size:10px}.list-row .arrow{margin-left:auto;color:#39a7ff}.bar{height:7px;border-radius:9px;background:#233752;overflow:hidden;margin-top:10px}.bar span{display:block;height:100%;background:linear-gradient(90deg,#087cff,#39d5ff);border-radius:9px}.food-hero{height:135px;border-radius:15px;background:radial-gradient(circle at 70% 40%,#346f8c,#163450 42%,#0d1b2f);display:grid;place-items:center;font-size:64px;border:1px solid #2c628a;margin-bottom:12px}.profile-head{display:flex;align-items:center;gap:12px}.avatar{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#5b8bc7,#172f53);font-size:28px;border:2px solid #72baff}.avatar-title{font:700 17px 'Space Grotesk'}.avatar-sub{font-size:10px;color:#8fa5c0;margin-top:4px}.metric{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #1d3451;font-size:12px}.metric:last-child{border:0}.metric span{color:#9bb0ca}.empty{font-size:11px;color:#8fa5c0;text-align:center;padding:12px}.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#d9ff9a;color:#142000;padding:11px 16px;border-radius:12px;font-size:12px;font-weight:800;display:none;z-index:20;white-space:nowrap;box-shadow:0 5px 25px #0008}
+.bottom{position:fixed;bottom:0;left:0;right:0;z-index:10;background:rgba(4,10,20,.96);backdrop-filter:blur(18px);border-top:1px solid #1d3d64;padding:8px 7px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px #0008}.nav{max-width:520px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.nav button{border:1px solid transparent;background:transparent;color:#8298b5;padding:7px 2px 6px;border-radius:12px;font-size:9px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:4px}.nav button b{font-size:19px;line-height:1}.nav button.active{color:#4eb5ff;background:linear-gradient(180deg,#153b66,#0b1c32);border-color:#2865a2;box-shadow:0 0 15px #087cff2a}.note{text-align:center;color:#637c9b;font-size:9px;letter-spacing:1.5px;margin:18px 0 4px}
+@media(min-width:600px){body{padding-top:15px}.app{padding-top:25px}}@media(max-width:360px){.brand-logo{width:175px}.page-title{font-size:24px}.hero h2{font-size:22px}}
+</style></head>
+<body><main class="app">
+<header class="top"><img class="brand-logo" src="logo.svg" alt="FITZONE"><button class="profile-dot" onclick="showPage('profile')" aria-label="Profil">👤</button></header>
 
 <section class="panel active" id="home">
-<div class="eyebrow">TON ESPACE SPORTIF</div>
-<h1>Prêt à te dépasser ?</h1>
-<p class="sub">Chaque séance compte. Construis ta progression, un jour après l'autre.</p>
-<div class="hero">
-<div class="hero-label">Ton prochain objectif</div>
-<h2>Plus fort.<br>Plus endurant.</h2>
-<p>Reste régulier et fais de tes efforts une habitude.</p>
-<button class="primary" onclick="showPanel('course')">Commencer une séance ↗</button>
+<div class="eyebrow">TON ESPACE SPORTIF</div><h1 class="page-title">Bienvenue dans FITZONE</h1><p class="sub">Plus fort chaque jour. On avance ensemble ! 💪</p>
+<div class="hero"><span class="pill">⚡ TON OBJECTIF</span><h2>Chaque effort te rapproche du but.</h2><p>Construis ta régularité et mesure tes progrès, séance après séance.</p><button class="btn green" onclick="showPage('course')">▶ Commencer ma séance</button></div>
+<div class="section-head"><h2>Mon activité</h2><span>Cette période</span></div>
+<div class="grid2">
+<div class="stat"><div class="stat-top">⚖️ Poids actuel <span class="stat-icon">●</span></div><div class="value" id="homeWeight">-- <span class="unit">kg</span></div><div class="change">Dernière mesure</div></div>
+<div class="stat"><div class="stat-top">🏃 Course – distance</div><div class="value" id="homeKm">0 <span class="unit">km</span></div><div class="change">Distance enregistrée</div></div>
+<div class="stat"><div class="stat-top">🏋️ Entraînements</div><div class="value" id="homeSessions">0</div><div class="change">Séances réalisées</div></div>
+<div class="stat"><div class="stat-top">🔥 Calories repas</div><div class="value" id="homeCalories">0</div><div class="change">Calories saisies</div></div>
 </div>
-<div class="section-head"><h2>Mon activité</h2><span>Vue d'ensemble</span></div>
-<div class="stats">
-<div class="stat"><div class="stat-top"><span>Poids actuel</span><span class="stat-icon">⚖️</span></div><div class="value" id="homeWeight">-- <span class="unit">kg</span></div><div class="delta">Ton évolution commence ici</div></div>
-<div class="stat"><div class="stat-top"><span>Courses</span><span class="stat-icon">🏃</span></div><div class="value" id="homeRuns">0 <span class="unit">km</span></div><div class="delta">Distance enregistrée</div></div>
-<div class="stat"><div class="stat-top"><span>Séances</span><span class="stat-icon">🏋️</span></div><div class="value" id="homeWorkouts">0</div><div class="delta">Entraînements réalisés</div></div>
-<div class="stat"><div class="stat-top"><span>Calories</span><span class="stat-icon">🔥</span></div><div class="value" id="homeCalories">0</div><div class="delta">Calories saisies</div></div>
-</div>
-<div class="section-head"><h2>Mes espaces</h2><span>À toi de jouer</span></div>
-<div class="activity">
-<button class="activity-card" onclick="showPanel('course')"><div class="symbol">🏃</div><h3>Course à pied</h3><p>Distance, durée et allure</p></button>
-<button class="activity-card" onclick="showPanel('strength')"><div class="symbol">🏋️</div><h3>Musculation</h3><p>Exercices et entraînements</p></button>
-<button class="activity-card" onclick="showPanel('nutrition')"><div class="symbol">🥗</div><h3>Nutrition</h3><p>Repas et suivi alimentaire</p></button>
-<button class="activity-card" onclick="showPanel('progress')"><div class="symbol">📈</div><h3>Progression</h3><p>Poids et historique</p></button>
-</div>
-<p class="note">FITZONE · TON CORPS, TON RYTHME.</p>
-</section>
+<div class="section-head"><h2>Mes espaces</h2><span>Choisis ton activité</span></div>
+<div class="grid2">
+<button class="tile" onclick="showPage('course')"><div class="emoji">🏃‍♂️</div><h3>Course</h3><p>Améliore ton endurance</p></button>
+<button class="tile" onclick="showPage('strength')"><div class="emoji">🏋️</div><h3>Musculation</h3><p>Gagne en muscle</p></button>
+<button class="tile" onclick="showPage('nutrition')"><div class="emoji">🥗</div><h3>Nutrition</h3><p>Mange mieux au quotidien</p></button>
+<button class="tile" onclick="showPage('profile')"><div class="emoji">📊</div><h3>Statistiques</h3><p>Suis tes progrès</p></button>
+</div><p class="note">FITZONE · TON CORPS, TON RYTHME</p></section>
 
-<section class="panel" id="course">
-<div class="eyebrow">CARDIO & ENDURANCE</div><div class="page-title">Course à pied 🏃</div><p class="sub">Enregistre tes sorties et suis tes performances.</p>
-<div class="feature"><h3>Ajouter une course</h3><p>Renseigne ta sortie pour garder une trace de tes progrès.</p>
-<label class="field">Distance (km)<input id="runDistance" type="number" min="0" step="0.01" placeholder="Ex. 5.00"></label>
-<label class="field">Durée (minutes)<input id="runDuration" type="number" min="0" step="1" placeholder="Ex. 32"></label>
-<button class="action" onclick="saveRun()">Enregistrer ma course</button></div>
-<div class="feature"><h3>Distance totale</h3><div class="value" id="runTotal">0 <span class="unit">km</span></div><p id="runCount">Aucune course enregistrée pour le moment.</p></div>
-</section>
+<section class="panel" id="course"><div class="eyebrow">CARDIO & ENDURANCE</div><h1 class="page-title">🏃 Course</h1><p class="sub">Ton espace running : objectifs, entraînements et suivi.</p>
+<div class="tabs" id="courseTabs"><button class="active" onclick="subtab('courseTabs',this,'courseTrain')">Entraînement</button><button onclick="subtab('courseTabs',this,'courseFollow')">Suivi</button><button onclick="subtab('courseTabs',this,'courseAdvice')">Conseils</button></div>
+<div id="courseTrain" class="subpage"><div class="card"><span class="pill">🎯 MON OBJECTIF</span><h3 style="margin-top:10px">Construire mon endurance</h3><p>Enregistre tes sorties pour suivre la distance et la durée parcourues.</p><label class="field">Distance (km)<input id="runDistance" type="number" min="0.1" step="0.1" placeholder="Ex. 5"></label><label class="field">Durée (minutes)<input id="runDuration" type="number" min="1" placeholder="Ex. 32"></label><button class="btn wide" onclick="saveRun()">Enregistrer ma course</button></div><div class="card"><h3>Mon plan d'entraînement</h3><div class="list-row"><div class="ico">🏃</div><div><strong>Séance 1 – Endurance</strong><small>Course facile à ton rythme</small></div><span class="arrow">›</span></div><div class="list-row"><div class="ico">⚡</div><div><strong>Séance 2 – Vitesse</strong><small>Intervalles et récupération</small></div><span class="arrow">›</span></div><div class="list-row"><div class="ico">🌄</div><div><strong>Séance 3 – Sortie longue</strong><small>Développe ton endurance</small></div><span class="arrow">›</span></div></div></div>
+<div id="courseFollow" class="subpage" style="display:none"><div class="card"><h3>Mon suivi running</h3><div class="value" id="runTotal">0 <span class="unit">km</span></div><p id="runCount">Aucune sortie enregistrée.</p><div id="runList" class="empty">Tes courses apparaîtront ici.</div></div></div>
+<div id="courseAdvice" class="subpage" style="display:none"><div class="card"><h3>💡 Les conseils FITZONE</h3><div class="list-row"><div class="ico">🔥</div><div><strong>Échauffe-toi</strong><small>Commence doucement pendant 5 à 10 minutes.</small></div></div><div class="list-row"><div class="ico">💧</div><div><strong>Hydrate-toi</strong><small>Bois régulièrement avant et après l'effort.</small></div></div><div class="list-row"><div class="ico">🛌</div><div><strong>Récupère</strong><small>Prévois des jours plus légers entre les séances.</small></div></div></div></div></section>
 
-<section class="panel" id="strength">
-<div class="eyebrow">FORCE & RENFORCEMENT</div><div class="page-title">Musculation 🏋️</div><p class="sub">Note tes séances et construis ta régularité.</p>
-<div class="feature"><h3>Ajouter une séance</h3>
-<label class="field">Type de séance<input id="workoutName" placeholder="Ex. Haut du corps, jambes..."></label>
-<label class="field">Durée (minutes)<input id="workoutDuration" type="number" min="1" placeholder="Ex. 45"></label>
-<button class="action" onclick="saveWorkout()">Enregistrer ma séance</button></div>
-<div class="feature"><h3>Mes entraînements</h3><div id="workoutList" class="empty">Aucune séance enregistrée pour le moment.</div></div>
-</section>
+<section class="panel" id="strength"><div class="eyebrow">FORCE & RENFORCEMENT</div><h1 class="page-title">🏋️ Musculation</h1><p class="sub">Des séances structurées pour progresser à ton rythme.</p>
+<div class="tabs" id="strengthTabs"><button class="active" onclick="subtab('strengthTabs',this,'strengthPrograms')">Programmes</button><button onclick="subtab('strengthTabs',this,'strengthExercises')">Exercices</button><button onclick="subtab('strengthTabs',this,'strengthFollow')">Suivi</button></div>
+<div id="strengthPrograms" class="subpage"><div class="card"><span class="pill">👑 MON PROGRAMME</span><h3 style="margin-top:10px">Full Body – 3 séances / semaine</h3><p>Un programme général pour travailler l'ensemble du corps.</p><div class="list-row"><div class="ico">💪</div><div><strong>Pectoraux</strong><small>3 séries × 12 répétitions</small></div><span class="arrow">›</span></div><div class="list-row"><div class="ico">🦍</div><div><strong>Dos</strong><small>3 séries × 12 répétitions</small></div><span class="arrow">›</span></div><div class="list-row"><div class="ico">🦵</div><div><strong>Jambes</strong><small>3 séries × 15 répétitions</small></div><span class="arrow">›</span></div><div class="list-row"><div class="ico">🏋️</div><div><strong>Épaules & bras</strong><small>3 séries × 12 répétitions</small></div><span class="arrow">›</span></div></div><div class="card"><h3>Ajouter ma séance</h3><label class="field">Nom de la séance<input id="workoutName" placeholder="Ex. Haut du corps"></label><label class="field">Durée (minutes)<input id="workoutDuration" type="number" min="1" placeholder="Ex. 45"></label><button class="btn green wide" onclick="saveWorkout()">▶ Valider ma séance</button></div></div>
+<div id="strengthExercises" class="subpage" style="display:none"><div class="card"><h3>Bibliothèque d'exercices</h3><div class="list-row"><div class="ico">🏋️</div><div><strong>Développé poitrine</strong><small>Pectoraux · machines</small></div></div><div class="list-row"><div class="ico">🦍</div><div><strong>Tirage vertical</strong><small>Dos · poulie</small></div></div><div class="list-row"><div class="ico">🦵</div><div><strong>Presse à cuisses</strong><small>Jambes · machine</small></div></div><div class="list-row"><div class="ico">💪</div><div><strong>Curl biceps</strong><small>Bras · haltères</small></div></div><div class="list-row"><div class="ico">🔱</div><div><strong>Extension triceps</strong><small>Bras · poulie</small></div></div></div></div>
+<div id="strengthFollow" class="subpage" style="display:none"><div class="card"><h3>Mes entraînements</h3><div class="value" id="workoutCount">0</div><p>séance(s) enregistrée(s)</p><div id="workoutList" class="empty">Ton historique apparaîtra ici.</div></div></div></section>
 
-<section class="panel" id="nutrition">
-<div class="eyebrow">ALIMENTATION & ÉQUILIBRE</div><div class="page-title">Nutrition 🥗</div><p class="sub">Garde un œil sur tes apports au quotidien.</p>
-<div class="feature"><h3>Ajouter un repas</h3>
-<label class="field">Nom du repas<input id="mealName" placeholder="Ex. Déjeuner, collation..."></label>
-<label class="field">Calories estimées<input id="mealCalories" type="number" min="0" placeholder="Ex. 550"></label>
-<button class="action" onclick="saveMeal()">Ajouter à ma journée</button></div>
-<div class="feature"><h3>Calories saisies</h3><div class="value" id="mealTotal">0 <span class="unit">kcal</span></div><p id="mealList">Aucun repas ajouté pour le moment.</p></div>
-</section>
+<section class="panel" id="nutrition"><div class="eyebrow">ALIMENTATION & ÉQUILIBRE</div><h1 class="page-title">🥗 Nutrition</h1><p class="sub">Une alimentation équilibrée pour accompagner tes efforts.</p>
+<div class="tabs" id="nutritionTabs"><button class="active" onclick="subtab('nutritionTabs',this,'nutritionMenu')">Mon menu</button><button onclick="subtab('nutritionTabs',this,'nutritionTips')">Conseils</button><button onclick="subtab('nutritionTabs',this,'nutritionFollow')">Suivi</button></div>
+<div id="nutritionMenu" class="subpage"><div class="card"><div class="food-hero">🥙</div><h3>Mon menu du jour</h3><p>Ajoute tes repas et garde une trace de tes apports.</p><label class="field">Nom du repas<input id="mealName" placeholder="Ex. Déjeuner"></label><label class="field">Calories estimées<input id="mealCalories" type="number" min="1" placeholder="Ex. 550"></label><button class="btn green wide" onclick="saveMeal()">＋ Ajouter à ma journée</button></div></div>
+<div id="nutritionTips" class="subpage" style="display:none"><div class="card"><h3>🥑 Conseils équilibre</h3><div class="list-row"><div class="ico">🥣</div><div><strong>Petit-déjeuner</strong><small>Flocons d'avoine, fruit et produit laitier.</small></div></div><div class="list-row"><div class="ico">🥗</div><div><strong>Déjeuner</strong><small>Protéines, légumes et féculents.</small></div></div><div class="list-row"><div class="ico">🍎</div><div><strong>Collation</strong><small>Un fruit et une poignée d'oléagineux.</small></div></div><div class="list-row"><div class="ico">🍽️</div><div><strong>Dîner</strong><small>Un repas varié adapté à ta faim.</small></div></div></div></div>
+<div id="nutritionFollow" class="subpage" style="display:none"><div class="card"><h3>Mes apports enregistrés</h3><div class="value" id="mealTotal">0 <span class="unit">kcal</span></div><div id="mealList" class="empty">Aucun repas ajouté.</div></div></div></section>
 
-<section class="panel" id="progress">
-<div class="eyebrow">TES EFFORTS, TES RÉSULTATS</div><div class="page-title">Ma progression 📈</div><p class="sub">Enregistre ton poids pour suivre son évolution.</p>
-<div class="feature"><h3>Mon poids</h3>
-<label class="field">Poids actuel (kg)<input id="weightInput" type="number" min="1" step="0.1" placeholder="Ex. 86.5"></label>
-<button class="action" onclick="saveWeight()">Enregistrer mon poids</button>
-<div class="progress-line"><span id="weightBar"></span></div><p id="weightHistory" style="margin-top:12px">Aucune mesure enregistrée.</p></div>
-<div class="feature"><h3>Mon bilan</h3><p id="summary">Tes statistiques apparaîtront ici au fur et à mesure de tes activités.</p></div>
-</section>
+<section class="panel" id="profile"><div class="eyebrow">TON ESPACE PERSONNEL</div><h1 class="page-title">Mon profil</h1><div class="card"><div class="profile-head"><div class="avatar">👤</div><div><div class="avatar-title" id="profileName">Mon profil FITZONE</div><div class="avatar-sub">Membre depuis aujourd'hui</div></div></div><label class="field">Mon prénom<input id="nameInput" placeholder="Ton prénom"></label><label class="field">Mon objectif de poids (kg)<input id="goalInput" type="number" step=".1" placeholder="Ex. 78"></label><label class="field">Mon poids actuel (kg)<input id="weightInput" type="number" step=".1" placeholder="Ex. 87"></label><button class="btn wide" onclick="saveProfile()">Enregistrer mon profil</button></div>
+<div class="section-head"><h2>Mes statistiques</h2><span>Mon bilan</span></div><div class="card"><div class="metric"><span>🏃 Distance totale</span><strong id="profileKm">0 km</strong></div><div class="metric"><span>🏋️ Séances réalisées</span><strong id="profileSessions">0</strong></div><div class="metric"><span>🥗 Calories saisies</span><strong id="profileCalories">0 kcal</strong></div><div class="metric"><span>⚖️ Dernier poids</span><strong id="profileWeight">-- kg</strong></div><div class="metric"><span>🎯 Objectif</span><strong id="profileGoal">Non défini</strong></div></div>
+<div class="card"><h3>Mon historique de poids</h3><div id="weightHistory" class="empty">Aucune mesure enregistrée.</div></div></section>
 </main>
-
 <footer class="bottom"><nav class="nav">
-<button class="active" data-page="home" onclick="showPanel('home')"><b>⌂</b>Accueil</button>
-<button data-page="course" onclick="showPanel('course')"><b>⌁</b>Course</button>
-<button data-page="strength" onclick="showPanel('strength')"><b>✳</b>Muscu</button>
-<button data-page="nutrition" onclick="showPanel('nutrition')"><b>◒</b>Nutrition</button>
-<button data-page="progress" onclick="showPanel('progress')"><b>↗</b>Progrès</button>
-</nav></footer>
-<div class="toast" id="toast"></div>
+<button class="active" data-page="home" onclick="showPage('home')"><b>⌂</b>Accueil</button>
+<button data-page="course" onclick="showPage('course')"><b>🏃</b>Course</button>
+<button data-page="strength" onclick="showPage('strength')"><b>✚</b>Muscu</button>
+<button data-page="nutrition" onclick="showPage('nutrition')"><b>♧</b>Nutrition</button>
+<button data-page="profile" onclick="showPage('profile')"><b>◉</b>Profil</button>
+</nav></footer><div class="toast" id="toast"></div>
 <script>
-const data={runs:[],workouts:[],meals:[],weights:[]};
-function showPanel(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});}
-function notify(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',2200);}
-function num(id){return parseFloat(document.getElementById(id).value)||0;}
-function saveRun(){const d=num('runDistance'),m=num('runDuration');if(d<=0||m<=0){notify('Renseigne la distance et la durée.');return;}data.runs.push({d,m});document.getElementById('runDistance').value='';document.getElementById('runDuration').value='';refresh();notify('Course enregistrée !');}
-function saveWorkout(){const n=document.getElementById('workoutName').value.trim(),m=num('workoutDuration');if(!n||m<=0){notify('Complète le type et la durée.');return;}data.workouts.push({n,m});document.getElementById('workoutName').value='';document.getElementById('workoutDuration').value='';refresh();notify('Séance enregistrée !');}
-function saveMeal(){const n=document.getElementById('mealName').value.trim(),c=num('mealCalories');if(!n||c<=0){notify('Complète le repas et les calories.');return;}data.meals.push({n,c});document.getElementById('mealName').value='';document.getElementById('mealCalories').value='';refresh();notify('Repas ajouté !');}
-function saveWeight(){const w=num('weightInput');if(w<=0){notify('Entre un poids valide.');return;}data.weights.push(w);document.getElementById('weightInput').value='';refresh();notify('Poids enregistré !');}
-function refresh(){const km=data.runs.reduce((a,x)=>a+x.d,0),cal=data.meals.reduce((a,x)=>a+x.c,0);document.getElementById('homeRuns').innerHTML=km.toFixed(1)+' <span class="unit">km</span>';document.getElementById('homeWorkouts').textContent=data.workouts.length;document.getElementById('homeCalories').textContent=cal;document.getElementById('runTotal').innerHTML=km.toFixed(1)+' <span class="unit">km</span>';document.getElementById('runCount').textContent=data.runs.length+' course(s) enregistrée(s).';document.getElementById('mealTotal').innerHTML=cal+' <span class="unit">kcal</span>';document.getElementById('mealList').textContent=data.meals.map(x=>x.n+' : '+x.c+' kcal').join(' · ')||'Aucun repas ajouté pour le moment.';document.getElementById('workoutList').textContent=data.workouts.map(x=>x.n+' · '+x.m+' min').join('  |  ')||'Aucune séance enregistrée pour le moment.';if(data.weights.length){const w=data.weights[data.weights.length-1];document.getElementById('homeWeight').innerHTML=w.toFixed(1)+' <span class="unit">kg</span>';document.getElementById('weightHistory').textContent='Dernières mesures : '+data.weights.slice(-5).map(x=>x.toFixed(1)+' kg').join(' → ');}document.getElementById('summary').textContent=data.runs.length+' course(s), '+data.workouts.length+' séance(s), '+data.meals.length+' repas et '+data.weights.length+' mesure(s) de poids enregistrés.';}
-</script>
-</body>
-</html>
+const emptyData={runs:[],workouts:[],meals:[],weights:[],name:'',goal:''};
+let data;try{data={...emptyData,...JSON.parse(localStorage.getItem('fitzoneData')||'{}')}}catch(e){data={...emptyData}}
+function persist(){localStorage.setItem('fitzoneData',JSON.stringify(data))}
+function showPage(id){document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});refresh()}
+function subtab(group,btn,target){document.querySelectorAll('#'+group+' button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');const parent=btn.closest('.panel');parent.querySelectorAll('.subpage').forEach(p=>p.style.display=p.id===target?'block':'none')}
+function notify(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',2200)}
+function num(id){return parseFloat(document.getElementById(id).value)||0}
+function saveRun(){const d=num('runDistance'),m=num('runDuration');if(d<=0||m<=0){notify('Renseigne la distance et la durée.');return}data.runs.push({d,m,date:new Date().toLocaleDateString('fr-FR')});document.getElementById('runDistance').value='';document.getElementById('runDuration').value='';persist();refresh();notify('Course enregistrée !')}
+function saveWorkout(){const n=document.getElementById('workoutName').value.trim(),m=num('workoutDuration');if(!n||m<=0){notify('Complète le nom et la durée.');return}data.workouts.push({n,m,date:new Date().toLocaleDateString('fr-FR')});document.getElementById('workoutName').value='';document.getElementById('workoutDuration').value='';persist();refresh();notify('Séance enregistrée !')}
+function saveMeal(){const n=document.getElementById('mealName').value.trim(),c=num('mealCalories');if(!n||c<=0){notify('Complète le repas et les calories.');return}data.meals.push({n,c,date:new Date().toLocaleDateString('fr-FR')});document.getElementById('mealName').value='';document.getElementById('mealCalories').value='';persist();refresh();notify('Repas ajouté !')}
+function saveProfile(){data.name=document.getElementById('nameInput').value.trim();data.goal=num('goalInput')||'';const w=num('weightInput');if(w>0)data.weights.push(w);persist();refresh();notify('Profil enregistré !')}
+function refresh(){const km=data.runs.reduce((a,x)=>a+x.d,0),cal=data.meals.reduce((a,x)=>a+x.c,0),w=data.weights.at(-1);document.getElementById('homeKm').innerHTML=km.toFixed(1)+' <span class="unit">km</span>';document.getElementById('homeSessions').textContent=data.workouts.length;document.getElementById('homeCalories').textContent=cal;document.getElementById('runTotal').innerHTML=km.toFixed(1)+' <span class="unit">km</span>';document.getElementById('runCount').textContent=data.runs.length+' sortie(s) enregistrée(s).';document.getElementById('runList').innerHTML=data.runs.length?data.runs.slice().reverse().map(x=>'<div class="metric"><span>'+x.date+' · '+x.m+' min</span><strong>'+x.d+' km</strong></div>').join(''):'Tes courses apparaîtront ici.';document.getElementById('workoutCount').textContent=data.workouts.length;document.getElementById('workoutList').innerHTML=data.workouts.length?data.workouts.slice().reverse().map(x=>'<div class="metric"><span>'+x.date+' · '+x.m+' min</span><strong>'+escapeHtml(x.n)+'</strong></div>').join(''):'Ton historique apparaîtra ici.';document.getElementById('mealTotal').innerHTML=cal+' <span class="unit">kcal</span>';document.getElementById('mealList').innerHTML=data.meals.length?data.meals.map(x=>'<div class="metric"><span>'+escapeHtml(x.n)+'</span><strong>'+x.c+' kcal</strong></div>').join(''):'Aucun repas ajouté.';document.getElementById('profileName').textContent=data.name||'Mon profil FITZONE';document.getElementById('nameInput').value=data.name||'';document.getElementById('goalInput').value=data.goal||'';document.getElementById('profileKm').textContent=km.toFixed(1)+' km';document.getElementById('profileSessions').textContent=data.workouts.length;document.getElementById('profileCalories').textContent=cal+' kcal';document.getElementById('profileWeight').textContent=w?w.toFixed(1)+' kg':'-- kg';document.getElementById('profileGoal').textContent=data.goal?data.goal+' kg':'Non défini';document.getElementById('weightHistory').innerHTML=data.weights.length?data.weights.slice().reverse().map((x,i)=>'<div class="metric"><span>Mesure '+(data.weights.length-i)+'</span><strong>'+Number(x).toFixed(1)+' kg</strong></div>').join(''):'Aucune mesure enregistrée.';document.getElementById('homeWeight').innerHTML=w?w.toFixed(1)+' <span class="unit">kg</span>':'-- <span class="unit">kg</span>'}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+refresh();
+</script></body></html>
