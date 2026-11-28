@@ -27,6 +27,7 @@ public class RunLocationService extends Service implements LocationListener {
     private static final String PREF="fitzone_native_run";
     private static final String CHANNEL="fitzone_running";
     private LocationManager locationManager;
+    private android.os.PowerManager.WakeLock wakeLock;
     private TextToSpeech tts;
     private long startedAt, elapsedBeforePause;
     private double distanceMeters, weightKg=70, lastLat=Double.NaN, lastLon=Double.NaN;
@@ -42,6 +43,7 @@ public class RunLocationService extends Service implements LocationListener {
         tts=new TextToSpeech(this, status -> { if(status==TextToSpeech.SUCCESS) tts.setLanguage(Locale.FRANCE); });
         createChannel();
         loadState();
+        if(active) { if(!paused) startedAt=System.currentTimeMillis()-elapsedBeforePause*1000; startForeground(9,buildNotification(paused?"Course en pause":"GPS actif · course en cours")); if(!paused) requestUpdates(); }
     }
 
     @Override public int onStartCommand(Intent intent,int flags,int startId) {
@@ -61,6 +63,7 @@ public class RunLocationService extends Service implements LocationListener {
         while(points.length()>0) points.remove(0);
         while(splits.length()>0) splits.remove(0);
         active=true; paused=false; finished=false; saveState();
+        acquireWakeLock();
         startForeground(9, buildNotification("GPS actif · course en cours"));
         requestUpdates();
     }
@@ -92,7 +95,7 @@ public class RunLocationService extends Service implements LocationListener {
         long elapsed=elapsedSeconds();
         try{locationManager.removeUpdates(this);}catch(Exception ignored){}
         active=false; paused=false; finished=true;
-        saveState();
+        saveState(); releaseWakeLock();
         stopForeground(true);
         stopSelf();
     }
@@ -161,7 +164,11 @@ public class RunLocationService extends Service implements LocationListener {
             JSONArray oldSplits=new JSONArray(p.getString("splits","[]")); for(int i=0;i<oldSplits.length();i++)splits.put(oldSplits.get(i));
         }catch(Exception ignored){}
         nextKm=splits.length()+1;
+        if(active&&!paused) startedAt=System.currentTimeMillis()-elapsedBeforePause*1000;
     }
+
+    private void acquireWakeLock() { try { android.os.PowerManager pm=(android.os.PowerManager)getSystemService(POWER_SERVICE); if(wakeLock==null) wakeLock=pm.newWakeLock(android.os.PowerManager.PARTIAL_WAKE_LOCK,"FITZONE:RunGps"); if(!wakeLock.isHeld()) wakeLock.acquire(12*60*60*1000L); } catch(Exception ignored){} }
+    private void releaseWakeLock() { try { if(wakeLock!=null&&wakeLock.isHeld()) wakeLock.release(); } catch(Exception ignored){} }
 
     private void createChannel() {
         if(Build.VERSION.SDK_INT>=26) {
@@ -181,6 +188,6 @@ public class RunLocationService extends Service implements LocationListener {
     @Override public void onProviderEnabled(String provider) {}
     @Override public void onProviderDisabled(String provider) {}
     @Override public void onStatusChanged(String provider,int status,Bundle extras) {}
-    @Override public void onDestroy() { try{locationManager.removeUpdates(this);}catch(Exception ignored){} if(tts!=null)tts.shutdown(); super.onDestroy(); }
+    @Override public void onDestroy() { try{locationManager.removeUpdates(this);}catch(Exception ignored){} if(tts!=null)tts.shutdown(); releaseWakeLock(); super.onDestroy(); }
     @Override public IBinder onBind(Intent intent) { return null; }
 }
