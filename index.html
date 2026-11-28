@@ -39,6 +39,43 @@
 #exerciseLibrarySearch::placeholder{color:#91a9c8;opacity:1;font-weight:500}
 #exerciseLibrarySearch:focus{border-color:#32a8ff!important;box-shadow:0 0 0 3px rgba(8,124,255,.17),0 8px 24px rgba(0,0,0,.2)}
 #exerciseLibrarySearch::-webkit-search-cancel-button{filter:grayscale(1) brightness(2);cursor:pointer}
+
+/* FITZONE – harmonisation des champs et boutons Musculation */
+#strengthExercises #exerciseLibrarySearch,
+#strengthExercises #exerciseLibraryGroup,
+#strengthExercises #customStrengthTitle,
+#strengthExercises #customStrengthSets,
+#strengthExercises #customStrengthReps,
+#strengthExercises #customStrengthRest{
+  display:block;width:100%;min-height:52px;padding:13px 16px!important;
+  border:1px solid #28517e!important;border-radius:14px!important;
+  background:#0a172a!important;color:#f4f8ff!important;
+  color-scheme:dark;font-size:15px!important;font-weight:600;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 5px 16px rgba(0,0,0,.16);
+  outline:none;appearance:none;-webkit-appearance:none;
+}
+#strengthExercises #exerciseLibrarySearch{margin-top:14px!important;padding-left:17px!important}
+#strengthExercises #exerciseLibrarySearch::placeholder,
+#strengthExercises #customStrengthTitle::placeholder{color:#91a9c8!important;opacity:1}
+#strengthExercises #exerciseLibrarySearch:focus,
+#strengthExercises #exerciseLibraryGroup:focus,
+#strengthExercises #customStrengthTitle:focus,
+#strengthExercises #customStrengthSets:focus,
+#strengthExercises #customStrengthReps:focus,
+#strengthExercises #customStrengthRest:focus{
+ border-color:#32a8ff!important;box-shadow:0 0 0 3px rgba(8,124,255,.18),0 5px 16px rgba(0,0,0,.18)
+}
+#strengthExercises #exerciseLibraryGroup{background:#0a172a!important}
+#strengthExercises .primary-btn{
+ display:flex;align-items:center;justify-content:center;gap:9px;
+ min-height:54px;padding:14px 18px!important;border:1px solid rgba(115,190,255,.55)!important;
+ border-radius:16px!important;background:linear-gradient(110deg,#0868df,#079cff)!important;
+ color:#fff!important;font-size:16px!important;font-weight:800!important;
+ line-height:1.35;white-space:normal;text-align:center;
+ box-shadow:0 8px 22px rgba(0,112,255,.28),inset 0 1px 0 rgba(255,255,255,.2);
+}
+#strengthExercises .primary-btn:active{transform:scale(.985);filter:brightness(1.12)}
+#strengthExercises .custom-strength-check{accent-color:#168cff}
 </style></head>
 <body><main class="app">
 <header class="top"><img class="brand-logo" src="logo.svg" alt="FITZONE"><button class="profile-dot" id="homeProfileAvatar" onclick="showPage('profile')" aria-label="Ouvrir mon profil">👤</button></header>
