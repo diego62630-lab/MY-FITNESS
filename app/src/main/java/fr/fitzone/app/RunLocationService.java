@@ -46,7 +46,8 @@ public class RunLocationService extends Service implements LocationListener {
 
     @Override public int onStartCommand(Intent intent,int flags,int startId) {
         String action=intent==null?null:intent.getAction();
-        if(ACTION_START.equals(action)) startRun(intent.getDoubleExtra("weight",70));
+        if(intent==null && active) { startForeground(9, buildNotification("GPS actif · course en cours")); if(!paused) requestUpdates(); }
+        else if(ACTION_START.equals(action)) startRun(intent.getDoubleExtra("weight",70));
         else if(ACTION_PAUSE.equals(action)) pauseRun();
         else if(ACTION_RESUME.equals(action)) resumeRun();
         else if(ACTION_STOP.equals(action)) stopRun();
@@ -129,6 +130,8 @@ public class RunLocationService extends Service implements LocationListener {
         String msg="Kilomètre "+km+" terminé. Allure : "+min+" minutes "+sec+" secondes au kilomètre. Environ "+calories+" kilocalories dépensées depuis le départ.";
         tts.speak(msg,TextToSpeech.QUEUE_ADD,null,"fitzone-km-"+km);
     }
+
+    public static void clearFinished(Context context) { context.getSharedPreferences(PREF,MODE_PRIVATE).edit().putBoolean("finished",false).apply(); }
 
     public static String snapshot(Context context) {
         android.content.SharedPreferences p=context.getSharedPreferences(PREF,MODE_PRIVATE);
