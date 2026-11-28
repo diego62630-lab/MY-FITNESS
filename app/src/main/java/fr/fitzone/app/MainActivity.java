@@ -71,6 +71,7 @@ public class MainActivity extends Activity {
         @JavascriptInterface public void resumeTracking() { sendServiceAction(RunLocationService.ACTION_RESUME); }
         @JavascriptInterface public void stopTracking() { sendServiceAction(RunLocationService.ACTION_STOP); }
         @JavascriptInterface public String snapshot() { return RunLocationService.snapshot(MainActivity.this); }
+        @JavascriptInterface public void clearFinished() { RunLocationService.clearFinished(MainActivity.this); }
 
         private void sendServiceAction(String action) {
             Intent intent = new Intent(MainActivity.this, RunLocationService.class);
