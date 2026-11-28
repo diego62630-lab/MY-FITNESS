@@ -3,43 +3,150 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d16">
 <title>MY FITNESS</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#07111f;color:white;font-family:Arial,sans-serif;padding:20px}
-header{padding:20px 0}
-h1{font-size:30px;color:#27a9ff}
-header p{color:#91a5bd;margin-top:8px}
-h2{font-size:20px;margin:25px 0 15px}
-.card{background:#12243a;border:1px solid #203c59;border-radius:16px;padding:18px;margin-bottom:14px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.number{font-size:25px;color:#27a9ff;font-weight:bold;margin-top:10px}
-small{color:#a7bad0}
-button{background:#168bff;color:white;border:0;border-radius:10px;padding:13px;width:100%;font-size:15px;margin-top:12px}
-nav{display:flex;justify-content:space-around;gap:5px;margin:20px 0}
-nav button{font-size:12px;padding:12px 4px}
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+:root{--bg:#090d16;--panel:#121a27;--panel2:#172233;--line:#253246;--muted:#8795a9;--white:#f5f8fc;--blue:#3688ff;--cyan:#53d9e8;--lime:#c8f36a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--white);font-family:'DM Sans',Arial,sans-serif;min-height:100vh;padding-bottom:100px}
+button,input{font:inherit}
+.app{max-width:520px;margin:auto;padding:22px 18px 30px}
+.top{display:flex;align-items:center;justify-content:space-between;margin:5px 0 28px}
+.brand{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:21px;letter-spacing:1.2px}
+.brand span{color:var(--lime)}
+.avatar{width:42px;height:42px;border-radius:15px;background:#1d2b3d;border:1px solid #33465e;display:grid;place-items:center;font-size:18px}
+.eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);font-weight:700}
+h1{font:700 29px/1.12 'Space Grotesk',sans-serif;margin:9px 0 8px;letter-spacing:-.7px}
+.sub{color:var(--muted);font-size:14px;line-height:1.5}
+.hero{margin-top:22px;padding:21px;border-radius:23px;background:linear-gradient(135deg,#183c72,#10243c 62%,#122b35);border:1px solid #31527a;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #ffffff16;border-radius:50%;right:-65px;top:-65px;box-shadow:0 0 0 25px #ffffff08,0 0 0 50px #ffffff05}
+.hero-label{font-size:11px;color:#c1d9f6;letter-spacing:1.5px;text-transform:uppercase;font-weight:700}
+.hero h2{font:700 25px 'Space Grotesk',sans-serif;margin:12px 0 7px;max-width:250px}
+.hero p{font-size:13px;color:#c0d0e4;margin:0;max-width:235px;line-height:1.5}
+.primary{border:0;background:var(--lime);color:#15200a;font-weight:800;border-radius:12px;padding:13px 17px;margin-top:18px;cursor:pointer;position:relative;z-index:1}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:28px 0 13px}
+.section-head h2{font:700 18px 'Space Grotesk',sans-serif;margin:0}
+.section-head span{font-size:12px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px}
+.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}
+.stat-icon{width:29px;height:29px;border-radius:10px;background:#20344c;display:grid;place-items:center;font-size:15px}
+.value{font:700 25px 'Space Grotesk',sans-serif;margin-top:13px}
+.unit{font:500 12px 'DM Sans',sans-serif;color:var(--muted)}
+.delta{font-size:11px;color:var(--lime);margin-top:5px}
+.activity{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.activity-card{border:1px solid var(--line);background:var(--panel);border-radius:17px;padding:16px;cursor:pointer;text-align:left;color:var(--white);min-height:135px}
+.activity-card .symbol{font-size:22px}
+.activity-card h3{font:700 15px 'Space Grotesk',sans-serif;margin:13px 0 5px}
+.activity-card p{font-size:11px;color:var(--muted);margin:0;line-height:1.45}
+.panel{display:none}.panel.active{display:block}
+.page-title{font:700 27px 'Space Grotesk',sans-serif;margin:12px 0 6px}
+.feature{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:15px}
+.feature h3{font:700 16px 'Space Grotesk',sans-serif;margin:0 0 7px}
+.feature p{font-size:13px;color:var(--muted);line-height:1.5;margin:0}
+.field{display:block;margin-top:14px;color:var(--muted);font-size:12px}
+.field input{display:block;width:100%;margin-top:7px;background:#0b121e;border:1px solid var(--line);border-radius:11px;padding:13px;color:white;outline:none}
+.action{width:100%;background:var(--blue);color:white;border:0;border-radius:12px;padding:13px;font-weight:700;margin-top:14px;cursor:pointer}
+.progress-line{height:8px;background:#263347;border-radius:20px;overflow:hidden;margin-top:12px}
+.progress-line span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:20px}
+.empty{padding:18px;text-align:center;color:var(--muted);font-size:13px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#0d1420ed;backdrop-filter:blur(16px);border-top:1px solid #263246;display:flex;justify-content:center;z-index:5;padding:10px 8px calc(10px + env(safe-area-inset-bottom))}
+.nav{width:100%;max-width:520px;display:grid;grid-template-columns:repeat(5,1fr);gap:3px}
+.nav button{border:0;background:transparent;color:#8290a4;padding:7px 2px;border-radius:12px;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer}
+.nav button b{font-size:18px;font-weight:500}
+.nav button.active{color:var(--lime);background:#c8f36a12}
+.note{font-size:11px;color:var(--muted);text-align:center;margin-top:20px}
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#e8f5d2;color:#18220d;padding:11px 16px;border-radius:12px;font-size:13px;font-weight:700;display:none;z-index:10;white-space:nowrap}
+@media(min-width:600px){body{padding-top:20px}.app{padding-top:30px}}
 </style>
 </head>
 <body>
-<header>
-<h1>MY FITNESS</h1>
-<p>Ton corps. Tes objectifs. Ta progression.</p>
-</header>
-<div class="card">
-<h2>Bienvenue ! 💪</h2>
-<p>Prêt à dépasser tes limites aujourd'hui ?</p>
+<main class="app">
+<header class="top"><div class="brand">MY <span>FITNESS</span></div><div class="avatar">⚡</div></header>
+
+<section class="panel active" id="home">
+<div class="eyebrow">TON ESPACE SPORTIF</div>
+<h1>Prêt à te dépasser ?</h1>
+<p class="sub">Chaque séance compte. Construis ta progression, un jour après l'autre.</p>
+<div class="hero">
+<div class="hero-label">Ton prochain objectif</div>
+<h2>Plus fort.<br>Plus endurant.</h2>
+<p>Reste régulier et fais de tes efforts une habitude.</p>
+<button class="primary" onclick="showPanel('course')">Commencer une séance ↗</button>
 </div>
-<h2>Mon tableau de bord</h2>
+<div class="section-head"><h2>Mon activité</h2><span>Vue d'ensemble</span></div>
 <div class="stats">
-<div class="card"><small>Poids</small><div class="number">-- kg</div></div>
-<div class="card"><small>Calories</small><div class="number">0</div></div>
-<div class="card"><small>Course</small><div class="number">0 km</div></div>
-<div class="card"><small>Séances</small><div class="number">0</div></div>
+<div class="stat"><div class="stat-top"><span>Poids actuel</span><span class="stat-icon">⚖️</span></div><div class="value" id="homeWeight">-- <span class="unit">kg</span></div><div class="delta">Ton évolution commence ici</div></div>
+<div class="stat"><div class="stat-top"><span>Courses</span><span class="stat-icon">🏃</span></div><div class="value" id="homeRuns">0 <span class="unit">km</span></div><div class="delta">Distance enregistrée</div></div>
+<div class="stat"><div class="stat-top"><span>Séances</span><span class="stat-icon">🏋️</span></div><div class="value" id="homeWorkouts">0</div><div class="delta">Entraînements réalisés</div></div>
+<div class="stat"><div class="stat-top"><span>Calories</span><span class="stat-icon">🔥</span></div><div class="value" id="homeCalories">0</div><div class="delta">Calories saisies</div></div>
 </div>
-<h2>Mes activités</h2>
-<div class="card"><h3>🏃 Course à pied</h3><p>Enregistre tes courses et suis tes performances.</p><button onclick="alert('Module course bientôt disponible !')">Accéder à la course</button></div>
-<div class="card"><h3>🏋️ Musculation</h3><p>Prépare et suis tes entraînements.</p><button onclick="alert('Module musculation bientôt disponible !')">Accéder à la musculation</button></div>
-<div class="card"><h3>🥗 Nutrition</h3><p>Surveille ton alimentation et tes calories.</p><button onclick="alert('Module nutrition bientôt disponible !')">Accéder à la nutrition</button></div>
-<div class="card"><h3>⚖️ Mon évolution</h3><p>Observe tes progrès au fil du temps.</p><button onclick="alert('Module évolution bientôt disponible !')">Voir mon évolution</button></div>
+<div class="section-head"><h2>Mes espaces</h2><span>À toi de jouer</span></div>
+<div class="activity">
+<button class="activity-card" onclick="showPanel('course')"><div class="symbol">🏃</div><h3>Course à pied</h3><p>Distance, durée et allure</p></button>
+<button class="activity-card" onclick="showPanel('strength')"><div class="symbol">🏋️</div><h3>Musculation</h3><p>Exercices et entraînements</p></button>
+<button class="activity-card" onclick="showPanel('nutrition')"><div class="symbol">🥗</div><h3>Nutrition</h3><p>Repas et suivi alimentaire</p></button>
+<button class="activity-card" onclick="showPanel('progress')"><div class="symbol">📈</div><h3>Progression</h3><p>Poids et historique</p></button>
+</div>
+<p class="note">MY FITNESS · TON CORPS, TON RYTHME.</p>
+</section>
+
+<section class="panel" id="course">
+<div class="eyebrow">CARDIO & ENDURANCE</div><div class="page-title">Course à pied 🏃</div><p class="sub">Enregistre tes sorties et suis tes performances.</p>
+<div class="feature"><h3>Ajouter une course</h3><p>Renseigne ta sortie pour garder une trace de tes progrès.</p>
+<label class="field">Distance (km)<input id="runDistance" type="number" min="0" step="0.01" placeholder="Ex. 5.00"></label>
+<label class="field">Durée (minutes)<input id="runDuration" type="number" min="0" step="1" placeholder="Ex. 32"></label>
+<button class="action" onclick="saveRun()">Enregistrer ma course</button></div>
+<div class="feature"><h3>Distance totale</h3><div class="value" id="runTotal">0 <span class="unit">km</span></div><p id="runCount">Aucune course enregistrée pour le moment.</p></div>
+</section>
+
+<section class="panel" id="strength">
+<div class="eyebrow">FORCE & RENFORCEMENT</div><div class="page-title">Musculation 🏋️</div><p class="sub">Note tes séances et construis ta régularité.</p>
+<div class="feature"><h3>Ajouter une séance</h3>
+<label class="field">Type de séance<input id="workoutName" placeholder="Ex. Haut du corps, jambes..."></label>
+<label class="field">Durée (minutes)<input id="workoutDuration" type="number" min="1" placeholder="Ex. 45"></label>
+<button class="action" onclick="saveWorkout()">Enregistrer ma séance</button></div>
+<div class="feature"><h3>Mes entraînements</h3><div id="workoutList" class="empty">Aucune séance enregistrée pour le moment.</div></div>
+</section>
+
+<section class="panel" id="nutrition">
+<div class="eyebrow">ALIMENTATION & ÉQUILIBRE</div><div class="page-title">Nutrition 🥗</div><p class="sub">Garde un œil sur tes apports au quotidien.</p>
+<div class="feature"><h3>Ajouter un repas</h3>
+<label class="field">Nom du repas<input id="mealName" placeholder="Ex. Déjeuner, collation..."></label>
+<label class="field">Calories estimées<input id="mealCalories" type="number" min="0" placeholder="Ex. 550"></label>
+<button class="action" onclick="saveMeal()">Ajouter à ma journée</button></div>
+<div class="feature"><h3>Calories saisies</h3><div class="value" id="mealTotal">0 <span class="unit">kcal</span></div><p id="mealList">Aucun repas ajouté pour le moment.</p></div>
+</section>
+
+<section class="panel" id="progress">
+<div class="eyebrow">TES EFFORTS, TES RÉSULTATS</div><div class="page-title">Ma progression 📈</div><p class="sub">Enregistre ton poids pour suivre son évolution.</p>
+<div class="feature"><h3>Mon poids</h3>
+<label class="field">Poids actuel (kg)<input id="weightInput" type="number" min="1" step="0.1" placeholder="Ex. 86.5"></label>
+<button class="action" onclick="saveWeight()">Enregistrer mon poids</button>
+<div class="progress-line"><span id="weightBar"></span></div><p id="weightHistory" style="margin-top:12px">Aucune mesure enregistrée.</p></div>
+<div class="feature"><h3>Mon bilan</h3><p id="summary">Tes statistiques apparaîtront ici au fur et à mesure de tes activités.</p></div>
+</section>
+</main>
+
+<footer class="bottom"><nav class="nav">
+<button class="active" data-page="home" onclick="showPanel('home')"><b>⌂</b>Accueil</button>
+<button data-page="course" onclick="showPanel('course')"><b>⌁</b>Course</button>
+<button data-page="strength" onclick="showPanel('strength')"><b>✳</b>Muscu</button>
+<button data-page="nutrition" onclick="showPanel('nutrition')"><b>◒</b>Nutrition</button>
+<button data-page="progress" onclick="showPanel('progress')"><b>↗</b>Progrès</button>
+</nav></footer>
+<div class="toast" id="toast"></div>
+<script>
+const data={runs:[],workouts:[],meals:[],weights:[]};
+function showPanel(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});}
+function notify(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',2200);}
+function num(id){return parseFloat(document.getElementById(id).value)||0;}
+function saveRun(){const d=num('runDistance'),m=num('runDuration');if(d<=0||m<=0){notify('Renseigne la distance et la durée.');return;}data.runs.push({d,m});document.getElementById('runDistance').value='';document.getElementById('runDuration').value='';refresh();notify('Course enregistrée !');}
+function saveWorkout(){const n=document.getElementById('workoutName').value.trim(),m=num('workoutDuration');if(!n||m<=0){notify('Complète le type et la durée.');return;}data.workouts.push({n,m});document.getElementById('workoutName').value='';document.getElementById('workoutDuration').value='';refresh();notify('Séance enregistrée !');}
+function saveMeal(){const n=document.getElementById('mealName').value.trim(),c=num('mealCalories');if(!n||c<=0){notify('Complète le repas et les calories.');return;}data.meals.push({n,c});document.getElementById('mealName').value='';document.getElementById('mealCalories').value='';refresh();notify('Repas ajouté !');}
+function saveWeight(){const w=num('weightInput');if(w<=0){notify('Entre un poids valide.');return;}data.weights.push(w);document.getElementById('weightInput').value='';refresh();notify('Poids enregistré !');}
+function refresh(){const km=data.runs.reduce((a,x)=>a+x.d,0),cal=data.meals.reduce((a,x)=>a+x.c,0);document.getElementById('homeRuns').innerHTML=km.toFixed(1)+' <span class="unit">km</span>';document.getElementById('homeWorkouts').textContent=data.workouts.length;document.getElementById('homeCalories').textContent=cal;document.getElementById('runTotal').innerHTML=km.toFixed(1)+' <span class="unit">km</span>';document.getElementById('runCount').textContent=data.runs.length+' course(s) enregistrée(s).';document.getElementById('mealTotal').innerHTML=cal+' <span class="unit">kcal</span>';document.getElementById('mealList').textContent=data.meals.map(x=>x.n+' : '+x.c+' kcal').join(' · ')||'Aucun repas ajouté pour le moment.';document.getElementById('workoutList').textContent=data.workouts.map(x=>x.n+' · '+x.m+' min').join('  |  ')||'Aucune séance enregistrée pour le moment.';if(data.weights.length){const w=data.weights[data.weights.length-1];document.getElementById('homeWeight').innerHTML=w.toFixed(1)+' <span class="unit">kg</span>';document.getElementById('weightHistory').textContent='Dernières mesures : '+data.weights.slice(-5).map(x=>x.toFixed(1)+' kg').join(' → ');}document.getElementById('summary').textContent=data.runs.length+' course(s), '+data.workouts.length+' séance(s), '+data.meals.length+' repas et '+data.weights.length+' mesure(s) de poids enregistrés.';}
+</script>
 </body>
 </html>
