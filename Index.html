@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MY FITNESS</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#07111f;color:white;font-family:Arial,sans-serif;padding:20px}
+header{padding:20px 0}
+h1{font-size:30px;color:#27a9ff}
+header p{color:#91a5bd;margin-top:8px}
+h2{font-size:20px;margin:25px 0 15px}
+.card{background:#12243a;border:1px solid #203c59;border-radius:16px;padding:18px;margin-bottom:14px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.number{font-size:25px;color:#27a9ff;font-weight:bold;margin-top:10px}
+small{color:#a7bad0}
+button{background:#168bff;color:white;border:0;border-radius:10px;padding:13px;width:100%;font-size:15px;margin-top:12px}
+nav{display:flex;justify-content:space-around;gap:5px;margin:20px 0}
+nav button{font-size:12px;padding:12px 4px}
+</style>
+</head>
+<body>
+<header>
+<h1>MY FITNESS</h1>
+<p>Ton corps. Tes objectifs. Ta progression.</p>
+</header>
+
+<div class="card">
+<h2>Bienvenue ! 💪</h2>
+<p>Prêt à dépasser tes limites aujourd'hui ?</p>
+</div>
+
+<h2>Mon tableau de bord</h2>
+<div class="stats">
+<div class="card"><small>Poids</small><div class="number">-- kg</div></div>
+<div class="card"><small>Calories</small><div class="number">0</div></div>
+<div class="card"><small>Course</small><div class="number">0 km</div></div>
+<div class="card"><small>Séances</small><div class="number">0</div></div>
+</div>
+
+<h2>Mes activités</h2>
+<div class="card">
+<h3>🏃 Course à pied</h3>
+<p>Enregistre tes courses et suis tes performances.</p>
+<button onclick="alert('Module course bientôt disponible !')">Accéder à la course</button>
+</div>
+<div class="card">
+<h3>🏋️ Musculation</h3>
+<p>Prépare et suis tes entraînements.</p>
+<button onclick="alert('Module musculation bientôt disponible !')">Accéder à la musculation</button>
+</div>
+<div class="card">
+<h3>🥗 Nutrition</h3>
+<p>Surveille ton alimentation et tes calories.</p>
+<button onclick="alert('Module nutrition bientôt disponible !')">Accéder à la nutrition</button>
+</div>
+<div class="card">
+<h3>⚖️ Mon évolution</h3>
+<p>Observe tes progrès au fil du temps.</p>
+<button onclick="alert('Module évolution bientôt disponible !')">Voir mon évolution</button>
+</div>
+</body>
+</html>
