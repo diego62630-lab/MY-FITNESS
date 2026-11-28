@@ -10,6 +10,7 @@ import android.content.Intent;
 import android.location.Location;
 import android.location.LocationListener;
 import android.location.LocationManager;
+import android.media.AudioAttributes;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.IBinder;
@@ -40,7 +41,18 @@ public class RunLocationService extends Service implements LocationListener {
     @Override public void onCreate() {
         super.onCreate();
         locationManager=(LocationManager)getSystemService(LOCATION_SERVICE);
-        tts=new TextToSpeech(this, status -> { if(status==TextToSpeech.SUCCESS) tts.setLanguage(Locale.FRANCE); });
+        tts=new TextToSpeech(this, status -> {
+            if(status==TextToSpeech.SUCCESS) {
+                if(Build.VERSION.SDK_INT>=21) {
+                    AudioAttributes voiceAudio=new AudioAttributes.Builder()
+                        .setUsage(AudioAttributes.USAGE_ASSISTANCE_NAVIGATION_GUIDANCE)
+                        .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+                        .build();
+                    tts.setAudioAttributes(voiceAudio);
+                }
+                tts.setLanguage(Locale.FRANCE);
+            }
+        });
         createChannel();
         loadState();
         if(active) { acquireWakeLock(); if(!paused) startedAt=System.currentTimeMillis()-elapsedBeforePause*1000; startForeground(9,buildNotification(paused?"Course en pause":"GPS actif · course en cours")); if(!paused) requestUpdates(); }
@@ -92,7 +104,6 @@ public class RunLocationService extends Service implements LocationListener {
 
     private void stopRun() {
         if(!active)return;
-        long elapsed=elapsedSeconds();
         try{locationManager.removeUpdates(this);}catch(Exception ignored){}
         active=false; paused=false; finished=true;
         saveState(); releaseWakeLock();
