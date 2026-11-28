@@ -13,8 +13,7 @@ body{margin:0;background:var(--bg);color:var(--white);font-family:'DM Sans',Aria
 button,input{font:inherit}
 .app{max-width:520px;margin:auto;padding:22px 18px 30px}
 .top{display:flex;align-items:center;justify-content:space-between;margin:5px 0 28px}
-.brand{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:21px;letter-spacing:1.2px}
-.brand span{color:var(--lime)}
+.brand-logo{display:block;width:min(78%,310px);height:auto;max-height:76px;object-fit:contain;object-position:left center}
 .avatar{width:42px;height:42px;border-radius:15px;background:#1d2b3d;border:1px solid #33465e;display:grid;place-items:center;font-size:18px}
 .eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);font-weight:700}
 h1{font:700 29px/1.12 'Space Grotesk',sans-serif;margin:9px 0 8px;letter-spacing:-.7px}
@@ -63,7 +62,7 @@ h1{font:700 29px/1.12 'Space Grotesk',sans-serif;margin:9px 0 8px;letter-spacing
 </head>
 <body>
 <main class="app">
-<header class="top"><div class="brand">FIT<span>ZONE</span></div><div class="avatar">⚡</div></header>
+<header class="top"><img class="brand-logo" src="logo.svg" alt="FITZONE — Train, progress, reach your goals"><div class="avatar">⚡</div></header>
 
 <section class="panel active" id="home">
 <div class="eyebrow">TON ESPACE SPORTIF</div>
