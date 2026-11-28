@@ -76,7 +76,7 @@ const emptyData={runs:[],workouts:[],meals:[],weights:[],name:'',goal:'',calorie
 let data;try{data={...emptyData,...JSON.parse(localStorage.getItem('fitzoneData')||'{}')}}catch(e){data={...emptyData}}
 function persist(){localStorage.setItem('fitzoneData',JSON.stringify(data))}
 function deleteActivity(type,index){if(!['runs','workouts','meals','weights'].includes(type)||!Number.isInteger(index)||index<0||index>=data[type].length)return;if(!confirm('Supprimer définitivement cette activité ?'))return;data[type].splice(index,1);persist();refresh();notify('Activité supprimée.');}
-function showPage(id){document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});refresh()}
+function showPage(id){document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});refresh();if(id==='course')setTimeout(()=>initGpsMap(),250)}
 function subtab(group,btn,target){document.querySelectorAll('#'+group+' button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');const parent=btn.closest('.panel');parent.querySelectorAll('.subpage').forEach(p=>p.style.display=p.id===target?'block':'none')}
 function notify(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',2200)}
 function num(id){return parseFloat(document.getElementById(id).value)||0}
