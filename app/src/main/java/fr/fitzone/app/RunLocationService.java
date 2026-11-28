@@ -11,6 +11,9 @@ import android.location.Location;
 import android.location.LocationListener;
 import android.location.LocationManager;
 import android.media.AudioAttributes;
+import android.media.AudioManager;
+import android.media.AudioFocusRequest;
+import android.speech.tts.UtteranceProgressListener;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.IBinder;
@@ -30,6 +33,9 @@ public class RunLocationService extends Service implements LocationListener {
     private LocationManager locationManager;
     private android.os.PowerManager.WakeLock wakeLock;
     private TextToSpeech tts;
+    private AudioManager audioManager;
+    private AudioFocusRequest audioFocusRequest;
+    private final AudioManager.OnAudioFocusChangeListener audioFocusListener = change -> {};
     private long startedAt, elapsedBeforePause;
     private double distanceMeters, weightKg=70, lastLat=Double.NaN, lastLon=Double.NaN;
     private long lastFixTime;
@@ -41,6 +47,7 @@ public class RunLocationService extends Service implements LocationListener {
     @Override public void onCreate() {
         super.onCreate();
         locationManager=(LocationManager)getSystemService(LOCATION_SERVICE);
+        audioManager=(AudioManager)getSystemService(AUDIO_SERVICE);
         tts=new TextToSpeech(this, status -> {
             if(status==TextToSpeech.SUCCESS) {
                 if(Build.VERSION.SDK_INT>=21) {
@@ -51,6 +58,11 @@ public class RunLocationService extends Service implements LocationListener {
                     tts.setAudioAttributes(voiceAudio);
                 }
                 tts.setLanguage(Locale.FRANCE);
+                tts.setOnUtteranceProgressListener(new UtteranceProgressListener() {
+                    @Override public void onStart(String utteranceId) {}
+                    @Override public void onDone(String utteranceId) { abandonMusicAudioFocus(); }
+                    @Override public void onError(String utteranceId) { abandonMusicAudioFocus(); }
+                });
             }
         });
         createChannel();
@@ -139,10 +151,40 @@ public class RunLocationService extends Service implements LocationListener {
 
     private void announce(int km,long seconds) {
         if(tts==null)return;
+        requestMusicAudioFocus();
         long min=seconds/60,sec=seconds%60;
         int calories=(int)Math.round(weightKg*1.03*km);
         String msg="Kilomètre "+km+" terminé. Allure : "+min+" minutes "+sec+" secondes au kilomètre. Environ "+calories+" kilocalories dépensées depuis le départ.";
-        tts.speak(msg,TextToSpeech.QUEUE_ADD,null,"fitzone-km-"+km);
+        int result=tts.speak(msg,TextToSpeech.QUEUE_ADD,null,"fitzone-km-"+km);
+        if(result==TextToSpeech.ERROR) abandonMusicAudioFocus();
+    }
+
+    // Demande temporairement la priorité audio pour que les lecteurs musicaux
+    // compatibles baissent leur volume pendant l'annonce, puis la libère à la fin.
+    private void requestMusicAudioFocus() {
+        if(audioManager==null)return;
+        try {
+            if(Build.VERSION.SDK_INT>=26) {
+                if(audioFocusRequest==null) audioFocusRequest=new AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
+                    .setAudioAttributes(new AudioAttributes.Builder()
+                        .setUsage(AudioAttributes.USAGE_ASSISTANCE_NAVIGATION_GUIDANCE)
+                        .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build())
+                    .setOnAudioFocusChangeListener(audioFocusListener)
+                    .setWillPauseWhenDucked(false).build();
+                audioManager.requestAudioFocus(audioFocusRequest);
+            } else {
+                audioManager.requestAudioFocus(audioFocusListener,AudioManager.STREAM_MUSIC,AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK);
+            }
+        } catch(Exception ignored) {}
+    }
+
+    private void abandonMusicAudioFocus() {
+        if(audioManager==null)return;
+        try {
+            if(Build.VERSION.SDK_INT>=26) {
+                if(audioFocusRequest!=null)audioManager.abandonAudioFocusRequest(audioFocusRequest);
+            } else audioManager.abandonAudioFocus(audioFocusListener);
+        } catch(Exception ignored) {}
     }
 
     public static void clearFinished(Context context) { context.getSharedPreferences(PREF,MODE_PRIVATE).edit().putBoolean("finished",false).apply(); }
