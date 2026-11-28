@@ -101,7 +101,6 @@ public class HandsFreeVoiceService extends Service {
             if(command.isEmpty()){
                 waitingForCommand=true;
                 notifyState("FITZONE réveillé · j'attends ta commande");
-                speakPrompt();
             }else{
                 waitingForCommand=false;
                 sendTranscript(command);
@@ -118,19 +117,6 @@ public class HandsFreeVoiceService extends Service {
         broadcast.putExtra("text",text);
         sendBroadcast(broadcast);
         notifyState("Commande reçue · écoute active");
-    }
-
-    private void speakPrompt(){
-        try{
-            android.speech.tts.TextToSpeech tts=new android.speech.tts.TextToSpeech(this,status->{
-                if(status==android.speech.tts.TextToSpeech.SUCCESS){
-                    ttsSafeSpeak();
-                }
-            });
-        }catch(Exception ignored){}
-    }
-    private void ttsSafeSpeak(){
-        // Le retour vocal sera assuré par le coach FITZONE quand la commande sera transmise.
     }
 
     private void notifyState(String message){
