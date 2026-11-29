@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 190" role="img" aria-labelledby="title desc">
+<title id="title">FITZONE</title><desc id="desc">Emblème sportif FITZONE bleu électrique, haltère et silhouettes athlétiques.</desc>
+<defs>
+ <linearGradient id="electric" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#65e7ff"/><stop offset=".48" stop-color="#168bff"/><stop offset="1" stop-color="#0750c8"/></linearGradient>
+ <filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<g transform="translate(9 9)">
+ <circle cx="82" cy="82" r="76" fill="#071426" stroke="url(#electric)" stroke-width="5"/>
+ <circle cx="82" cy="82" r="65" fill="none" stroke="#1b4776" stroke-width="2"/>
+ <path d="M27 105h24l10-25 13 39 15-57 12 35 9-17 10 25h18" fill="none" stroke="url(#electric)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
+ <path d="M54 37h56" stroke="#eaf6ff" stroke-width="5" stroke-linecap="round"/>
+ <path d="M57 55v19m50-19v19M48 58h18m32 0h18" stroke="#d8efff" stroke-width="5" stroke-linecap="round"/>
+</g>
+<text x="184" y="105" font-family="Arial,Helvetica,sans-serif" font-size="91" font-weight="900" font-style="italic" letter-spacing="-5" fill="#f5f8fc">FIT</text>
+<text x="350" y="105" font-family="Arial,Helvetica,sans-serif" font-size="91" font-weight="900" font-style="italic" letter-spacing="-5" fill="url(#electric)">ZONE</text>
+<path d="M190 126H724" stroke="url(#electric)" stroke-width="4" stroke-linecap="round"/>
+<text x="192" y="158" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="800" letter-spacing="4" fill="#b9c9dc">TRAIN • PROGRESSE • DÉPASSE-TOI</text>
+</svg>
