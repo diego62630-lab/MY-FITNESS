@@ -18,6 +18,7 @@ public class MainActivity extends Activity {
     private static final String FITZONE_URL = "https://diego62630-lab.github.io/MY-FITNESS/";
     private static final int PERMISSION_REQUEST = 41;
     private WebView webView;
+    private PermissionRequest pendingAudioRequest;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -38,16 +39,25 @@ public class MainActivity extends Activity {
             public void onPermissionRequest(PermissionRequest request) {
                 runOnUiThread(() -> {
                     boolean trustedOrigin = request.getOrigin() != null
-                        && "https://diego62630-lab.github.io".equals(request.getOrigin().getHost());
-                    if (trustedOrigin && checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
-                        for (String resource : request.getResources()) {
-                            if (PermissionRequest.RESOURCE_AUDIO_CAPTURE.equals(resource)) {
-                                request.grant(new String[]{PermissionRequest.RESOURCE_AUDIO_CAPTURE});
-                                return;
-                            }
+                        && "diego62630-lab.github.io".equals(request.getOrigin().getHost());
+                    boolean asksForAudio = false;
+                    for (String resource : request.getResources()) {
+                        if (PermissionRequest.RESOURCE_AUDIO_CAPTURE.equals(resource)) {
+                            asksForAudio = true;
+                            break;
                         }
                     }
-                    request.deny();
+                    if (!trustedOrigin || !asksForAudio) {
+                        request.deny();
+                        return;
+                    }
+                    if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
+                        request.grant(new String[]{PermissionRequest.RESOURCE_AUDIO_CAPTURE});
+                    } else {
+                        // Keep the WebView request pending until Android's runtime permission dialog is answered.
+                        pendingAudioRequest = request;
+                        requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, PERMISSION_REQUEST + 1);
+                    }
                 });
             }
         });
@@ -66,6 +76,20 @@ public class MainActivity extends Activity {
         if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED)
             permissions.add(Manifest.permission.POST_NOTIFICATIONS);
         if (!permissions.isEmpty()) requestPermissions(permissions.toArray(new String[0]), PERMISSION_REQUEST);
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == PERMISSION_REQUEST + 1 && pendingAudioRequest != null) {
+            PermissionRequest request = pendingAudioRequest;
+            pendingAudioRequest = null;
+            if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                request.grant(new String[]{PermissionRequest.RESOURCE_AUDIO_CAPTURE});
+            } else {
+                request.deny();
+            }
+        }
     }
 
     private boolean hasLocationPermission() {
