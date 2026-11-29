@@ -8,6 +8,8 @@ import android.content.pm.PackageManager;
 import android.speech.RecognitionListener;
 import android.speech.RecognizerIntent;
 import android.speech.SpeechRecognizer;
+import android.speech.tts.TextToSpeech;
+import java.util.Locale;
 import java.util.ArrayList;
 import android.os.Build;
 import android.os.Bundle;
@@ -24,10 +26,14 @@ public class MainActivity extends Activity {
     private WebView webView;
     private PermissionRequest pendingAudioRequest;
     private SpeechRecognizer speechRecognizer;
+    private TextToSpeech textToSpeech;
+    private boolean textToSpeechReady = false;
+    private String pendingSpeech = null;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        initNativeSpeech();
         webView = new WebView(this);
         setContentView(webView);
         webView.getSettings().setJavaScriptEnabled(true);
@@ -95,6 +101,46 @@ public class MainActivity extends Activity {
                 request.deny();
             }
         }
+    }
+
+    private void initNativeSpeech() {
+        textToSpeech = new TextToSpeech(this, status -> runOnUiThread(() -> {
+            if (status == TextToSpeech.SUCCESS && textToSpeech != null) {
+                int languageStatus = textToSpeech.setLanguage(Locale.FRANCE);
+                textToSpeech.setSpeechRate(1.0f);
+                textToSpeechReady = languageStatus != TextToSpeech.LANG_MISSING_DATA
+                    && languageStatus != TextToSpeech.LANG_NOT_SUPPORTED;
+                if (textToSpeechReady && pendingSpeech != null) {
+                    String message = pendingSpeech;
+                    pendingSpeech = null;
+                    speakNativeText(message);
+                }
+            } else {
+                textToSpeechReady = false;
+            }
+        }));
+    }
+
+    private void speakNativeText(String message) {
+        if (message == null || message.trim().isEmpty()) return;
+        runOnUiThread(() -> {
+            if (textToSpeech == null || !textToSpeechReady) {
+                pendingSpeech = message;
+                return;
+            }
+            if (Build.VERSION.SDK_INT >= 21) {
+                textToSpeech.speak(message, TextToSpeech.QUEUE_FLUSH, null, "fitzone-assistant");
+            } else {
+                textToSpeech.speak(message, TextToSpeech.QUEUE_FLUSH, null);
+            }
+        });
+    }
+
+    private void stopNativeSpeech() {
+        runOnUiThread(() -> {
+            pendingSpeech = null;
+            if (textToSpeech != null) textToSpeech.stop();
+        });
     }
 
     private boolean hasLocationPermission() {
@@ -177,6 +223,8 @@ public class MainActivity extends Activity {
         @JavascriptInterface public void startVoiceRecognition() { startNativeVoiceRecognition(); }
         @JavascriptInterface public void stopVoiceRecognition() { stopNativeVoiceRecognition(); }
         @JavascriptInterface public boolean isNativeSpeechAvailable() { return SpeechRecognizer.isRecognitionAvailable(MainActivity.this); }
+        @JavascriptInterface public void speakText(String message) { speakNativeText(message); }
+        @JavascriptInterface public void stopSpeaking() { stopNativeSpeech(); }
 
         @JavascriptInterface
         public boolean startTracking(double weightKg) {
@@ -206,6 +254,11 @@ public class MainActivity extends Activity {
 
     @Override protected void onDestroy() {
         stopNativeVoiceRecognition();
+        stopNativeSpeech();
+        if (textToSpeech != null) {
+            textToSpeech.shutdown();
+            textToSpeech = null;
+        }
         super.onDestroy();
     }
 
