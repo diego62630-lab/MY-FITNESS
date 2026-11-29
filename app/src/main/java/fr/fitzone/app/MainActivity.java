@@ -5,6 +5,10 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.speech.RecognitionListener;
+import android.speech.RecognizerIntent;
+import android.speech.SpeechRecognizer;
+import java.util.ArrayList;
 import android.os.Build;
 import android.os.Bundle;
 import android.webkit.GeolocationPermissions;
@@ -19,6 +23,7 @@ public class MainActivity extends Activity {
     private static final int PERMISSION_REQUEST = 41;
     private WebView webView;
     private PermissionRequest pendingAudioRequest;
+    private SpeechRecognizer speechRecognizer;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -97,7 +102,82 @@ public class MainActivity extends Activity {
             || checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED;
     }
 
+
+    private void sendVoiceStatus(String message) {
+        if (webView == null) return;
+        webView.evaluateJavascript("window.onFitZoneNativeSpeechStatus && window.onFitZoneNativeSpeechStatus(" + org.json.JSONObject.quote(message) + ")", null);
+    }
+
+    private void startNativeVoiceRecognition() {
+        runOnUiThread(() -> {
+            if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+                sendVoiceStatus("Autorisation du microphone Android manquante. Autorise le micro puis réessaie.");
+                requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, PERMISSION_REQUEST + 1);
+                return;
+            }
+            if (!SpeechRecognizer.isRecognitionAvailable(this)) {
+                sendVoiceStatus("Aucun service de reconnaissance vocale Android disponible. Active la saisie vocale dans les paramètres du téléphone.");
+                return;
+            }
+            stopNativeVoiceRecognition();
+            try {
+                speechRecognizer = SpeechRecognizer.createSpeechRecognizer(this);
+                speechRecognizer.setRecognitionListener(new RecognitionListener() {
+                    @Override public void onReadyForSpeech(Bundle params) { sendVoiceStatus("🎙️ Je t’écoute… parle maintenant."); }
+                    @Override public void onBeginningOfSpeech() { sendVoiceStatus("🎙️ J’écoute ta voix…"); }
+                    @Override public void onRmsChanged(float rmsdB) {}
+                    @Override public void onBufferReceived(byte[] buffer) {}
+                    @Override public void onEndOfSpeech() { sendVoiceStatus("Analyse de ta phrase…"); }
+                    @Override public void onError(int error) {
+                        String message = (error == SpeechRecognizer.ERROR_NO_MATCH || error == SpeechRecognizer.ERROR_SPEECH_TIMEOUT)
+                            ? "Je n’ai pas compris. Appuie sur le micro et parle à nouveau."
+                            : "La reconnaissance vocale Android a rencontré une erreur (" + error + "). Vérifie le service vocal et réessaie.";
+                        sendVoiceStatus(message);
+                        stopNativeVoiceRecognition();
+                    }
+                    @Override public void onResults(Bundle results) {
+                        ArrayList<String> matches = results == null ? null : results.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
+                        if (matches != null && !matches.isEmpty()) {
+                            String spoken = org.json.JSONObject.quote(matches.get(0));
+                            if (webView != null) webView.evaluateJavascript("if(window.handleCoachVoice){window.handleCoachVoice(" + spoken + ");}", null);
+                        } else {
+                            sendVoiceStatus("Je n’ai pas reçu de phrase. Réessaie.");
+                        }
+                        stopNativeVoiceRecognition();
+                    }
+                    @Override public void onPartialResults(Bundle partialResults) {}
+                    @Override public void onEvent(int eventType, Bundle params) {}
+                });
+                Intent intent = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
+                intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
+                intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, "fr-FR");
+                intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, "fr-FR");
+                intent.putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1);
+                intent.putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, false);
+                speechRecognizer.startListening(intent);
+                sendVoiceStatus("Démarrage de la reconnaissance vocale Android…");
+            } catch (Exception e) {
+                sendVoiceStatus("Impossible de démarrer la reconnaissance vocale Android. Vérifie que le service vocal du téléphone est activé.");
+                stopNativeVoiceRecognition();
+            }
+        });
+    }
+
+    private void stopNativeVoiceRecognition() {
+        runOnUiThread(() -> {
+            if (speechRecognizer != null) {
+                try { speechRecognizer.cancel(); } catch (Exception ignored) {}
+                try { speechRecognizer.destroy(); } catch (Exception ignored) {}
+                speechRecognizer = null;
+            }
+        });
+    }
+
     private class FitZoneBridge {
+        @JavascriptInterface public void startVoiceRecognition() { startNativeVoiceRecognition(); }
+        @JavascriptInterface public void stopVoiceRecognition() { stopNativeVoiceRecognition(); }
+        @JavascriptInterface public boolean isNativeSpeechAvailable() { return SpeechRecognizer.isRecognitionAvailable(MainActivity.this); }
+
         @JavascriptInterface
         public boolean startTracking(double weightKg) {
             if (!hasLocationPermission()) {
@@ -125,6 +205,7 @@ public class MainActivity extends Activity {
     }
 
     @Override protected void onDestroy() {
+        stopNativeVoiceRecognition();
         super.onDestroy();
     }
 
