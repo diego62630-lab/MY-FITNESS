@@ -936,4 +936,67 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeExerciseDemo()}
 if(typeof window.renderStrengthLibrary==='function')window.renderStrengthLibrary();
 })();
 </script>
+
+<style>
+#nutritionMenu .nutrition-simple-intro{margin:10px 0 14px;padding:13px 15px;border:1px solid rgba(255,204,64,.28);border-radius:16px;background:linear-gradient(135deg,rgba(255,204,64,.09),rgba(48,132,255,.07))}
+#nutritionMenu .nutrition-simple-intro strong{display:block;font-size:15px;margin-bottom:4px}
+#nutritionMenu .nutrition-simple-intro p{margin:0;color:var(--muted,#aab4c5);font-size:13px}
+#nutritionMenu .nutrition-group{margin:12px 0;border:1px solid rgba(110,140,180,.2);border-radius:17px;background:rgba(255,255,255,.025);overflow:hidden}
+#nutritionMenu .nutrition-group>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:16px;cursor:pointer;font-weight:750;min-height:58px}
+#nutritionMenu .nutrition-group>summary::-webkit-details-marker{display:none}
+#nutritionMenu .nutrition-group>summary:after{content:'＋';margin-left:auto;color:#ffd34e;font-size:22px;font-weight:500}
+#nutritionMenu .nutrition-group[open]>summary:after{content:'−'}
+#nutritionMenu .nutrition-group>summary .nutrition-group-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:rgba(255,204,64,.12);font-size:20px}
+#nutritionMenu .nutrition-group-content{padding:0 12px 12px}
+#nutritionMenu .nutrition-group-content>.card{margin:10px 0}
+#nutritionMenu .nutrition-group-content>.screen-cover{margin:10px 0}
+#nutritionMenu .nutrition-group-content>.mini-stats{margin:10px 0}
+#nutritionMenu .nutrition-group-content .nutritionCalculator{margin-top:0}
+</style>
+<script>
+(function(){
+ function simplifyNutritionMenu(){
+  const root=document.getElementById('nutritionMenu');
+  if(!root||root.dataset.simplified==='1')return;
+  root.dataset.simplified='1';
+  const tabs=document.getElementById('nutritionTabs');
+  if(tabs)tabs.style.display='none';
+  const intro=document.createElement('div');
+  intro.className='nutrition-simple-intro';
+  intro.innerHTML='<strong>Ta nutrition, sans prise de tête 👌</strong><p>Retrouve l’essentiel dans 4 rubriques. Ouvre seulement ce dont tu as besoin.</p>';
+  root.insertBefore(intro,root.firstChild);
+  const makeGroup=(id,icon,title,open)=>{
+   const d=document.createElement('details');d.className='nutrition-group';d.id=id;d.open=!!open;
+   const summary=document.createElement('summary');summary.innerHTML='<span class="nutrition-group-icon">'+icon+'</span><span>'+title+'</span>';
+   const content=document.createElement('div');content.className='nutrition-group-content';
+   d.append(summary,content);root.appendChild(d);return content;
+  };
+  const day=makeGroup('nutritionGroupDay','🥗','Ma journée',true);
+  const meal=makeGroup('nutritionGroupMeal','＋','Ajouter un repas',false);
+  const recipes=makeGroup('nutritionGroupRecipes','👨‍🍳','Mes recettes',false);
+  const goals=makeGroup('nutritionGroupGoals','🎯','Mes objectifs',false);
+  const take=(selector,target)=>{const el=root.querySelector(selector);if(el)target.appendChild(el)};
+  take(':scope > .screen-cover',day);
+  take('#nutritionSmartDashboard',day);
+  take('#hydrationTracker',day);
+  take('#foodDatabase',meal);
+  const mealCard=[...root.querySelectorAll(':scope > .card')].find(el=>el.querySelector('.food-hero')&&el.querySelector('#mealName'));
+  if(mealCard)meal.appendChild(mealCard);
+  take('#healthyRecipes',recipes);
+  take('#nutritionCalculator',goals);
+  const cards=[...root.querySelectorAll(':scope > .card')];
+  cards.forEach(card=>{
+   const h=card.querySelector(':scope > h3');
+   if(!h)return;
+   const title=(h.textContent||'').toLowerCase();
+   if(title.includes('objectif quotidien')||title.includes('macronutriments aujourd’hui'))goals.appendChild(card);
+  });
+  const looseStats=[...root.querySelectorAll(':scope > .mini-stats')];
+  looseStats.forEach(el=>day.appendChild(el));
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',simplifyNutritionMenu);
+ else simplifyNutritionMenu();
+})();
+</script>
+
 </body></html>
