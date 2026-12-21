@@ -80,7 +80,7 @@
 .hands-free-voice-button{display:none;position:fixed;right:18px;bottom:94px;z-index:9998;border:1px solid rgba(75,164,255,.55);border-radius:999px;padding:11px 16px;background:linear-gradient(120deg,#0b2b50,#075fc2);color:#fff;font-size:12px;font-weight:800;box-shadow:0 7px 22px rgba(0,100,255,.25)}
 .hands-free-voice-button.active{background:linear-gradient(120deg,#0b704e,#13a875);border-color:#5ce0ae}
 
-/* FITZONE 2.0 — premium dashboard refresh */
+/* FITZONE 2.1 — premium dashboard refresh */
 :root{--blue:#0788ff;--cyan:#25d8ff;--panel:#0b1729;--line:#1d4773}
 body{background:radial-gradient(ellipse at 50% -18%,#16477a 0,#091a31 34%,#030812 76%);}
 .app{padding-top:20px}
@@ -117,7 +117,7 @@ body{background:radial-gradient(ellipse at 50% -18%,#16477a 0,#091a31 34%,#03081
 .global-voice-button{box-shadow:0 0 24px #078cff66,0 6px 20px #0008}
 @media(max-width:380px){.fz2-hero{padding:15px;min-height:178px}.fz2-hero-copy{max-width:79%}.fz2-hero h2{font-size:22px}.fz2-hero-orbit{width:88px;height:88px;right:8px}.fz2-hero-orbit strong{font-size:20px}.fz2-hero-actions .btn{padding:9px 8px;font-size:9px}}
 
-/* FITZONE 2.0 — Running & Strength screens */
+/* FITZONE 2.1 — Running & Strength screens */
 #course .screen-cover,#strength .screen-cover{border:1px solid #168dff;border-radius:20px;box-shadow:0 10px 28px #0005,0 0 22px #087cff22;overflow:hidden}
 #course .screen-cover h2,#strength .screen-cover h2{font-size:27px;letter-spacing:-.6px;text-shadow:0 2px 12px #0009}
 #course .mini-stat,#strength .mini-stat{background:linear-gradient(145deg,#102b49,#091626);border:1px solid #1b5686;border-radius:15px;box-shadow:inset 0 0 16px #0788ff0d}
@@ -146,7 +146,7 @@ body{background:radial-gradient(ellipse at 50% -18%,#16477a 0,#091a31 34%,#03081
 #course .btn,#strength .btn{border-radius:12px}
 @media(max-width:380px){#course .screen-cover h2,#strength .screen-cover h2{font-size:23px}#course .gps-dashboard{padding:10px}}
 
-/* FITZONE 2.0 — mobile hero spacing refinement */
+/* FITZONE 2.1 — mobile hero spacing refinement */
 .fz2-hero{isolation:isolate}
 .fz2-hero-copy{max-width:100%;width:100%;padding-right:0}
 .fz2-hero p{max-width:100%;position:relative;z-index:2}
@@ -162,14 +162,14 @@ body{background:radial-gradient(ellipse at 50% -18%,#16477a 0,#091a31 34%,#03081
  .fz2-hero-actions{max-width:100%}
 }
 
-/* FITZONE 2.0 — expanded strength plan presentation */
+/* FITZONE 2.1 — expanded strength plan presentation */
 #strengthPrograms .card[data-goal="muscle"] .list-row{padding:10px 11px;margin:7px 0}
 #strengthPrograms .card[data-goal="muscle"] .pill{letter-spacing:.35px}
-/* FITZONE 2.0 — 2-hour sessions with 30-minute cardio */
+/* FITZONE 2.1 — 2-hour sessions with 30-minute cardio */
 #strengthPrograms .program-session-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #strengthPrograms .program-session-meta>div{display:flex;flex-direction:column;gap:3px}
 #strengthPrograms .program-session-meta>div span{color:var(--muted,#9db4ce);font-size:.9rem}
-/* FITZONE 2.0 — COACH DASHBOARD */
+/* FITZONE 2.1 — COACH DASHBOARD */
 .nav{grid-template-columns:repeat(6,minmax(0,1fr))}
 .nav button{font-size:8px;min-width:0}
 .nav button b{font-size:17px}
@@ -203,13 +203,28 @@ body{background:radial-gradient(ellipse at 50% -20%,#174b7d 0,#091a30 36%,#03071
 .exercise-demo-btn{border-color:#2798ed;background:linear-gradient(110deg,#123d66,#0b2540);color:#e0f4ff}
 @media(max-width:380px){.brand-logo{width:190px}#home .fz2-hero{padding:16px}#home .fz2-hero h2{font-size:24px}}
 </style>
+<style id="fitzone-v22-home">
+/* FITZONE 2.2 — accueil rafraîchi */
+#home .fz2-greeting{padding:10px 4px 8px}
+#home .fz2-greeting .eyebrow{display:inline-flex;align-items:center;padding:7px 11px;border:1px solid #168dff66;border-radius:30px;background:#087cff18;color:#65ceff;font-size:10px;letter-spacing:2px}
+#home .fz2-greeting .page-title{font-size:clamp(29px,7.5vw,36px);line-height:1.04;letter-spacing:-1.1px;margin:14px 0 9px}
+#home .fz2-greeting .page-title span{display:inline-block;color:#35caff;text-shadow:0 0 22px #078cff99}
+#home .fz2-greeting .sub{font-size:14px;color:#c4d9ef}
+#home .fz2-hero{min-height:218px;padding:22px;border-radius:25px;background:linear-gradient(130deg,#10477b 0%,#0b2b4d 47%,#061426 100%);border:1px solid #36baff;box-shadow:0 12px 35px #007bff25,inset 0 0 35px #168bff20}
+#home .fz2-hero h2{font-size:30px;line-height:1.02;max-width:250px}
+#home .fz2-hero p{font-size:13px;line-height:1.6;color:#d0e4f7}
+#home .fz2-hero-orbit{width:105px;height:105px;right:9px;opacity:.22}
+#home .fz2-hero-actions .btn{border-radius:13px;box-shadow:0 5px 16px #007bff30}
+#home .section-head h2{letter-spacing:-.4px}
+#home .stat,#home .progress-card{background:linear-gradient(145deg,#10243b,#081728);border:1px solid #28547b;border-radius:20px;box-shadow:0 8px 24px #0005,inset 0 0 18px #138cff0b}
+</style>
 </head>
 <body><main class="app">
 <header class="top"><img class="brand-logo" src="logo-v2.svg" alt="FITZONE"><button class="profile-dot" id="homeProfileAvatar" onclick="showPage('profile')" aria-label="Ouvrir mon profil">👤</button></header>
 
 <section class="panel active" id="home">
-<div class="fz2-greeting"><div class="eyebrow">FITZONE 2.0 · TON ESPACE SPORTIF</div><h1 class="page-title">Bienvenue dans FITZONE <span>2.0</span></h1><p class="sub">Prêt à te dépasser ? Chaque effort compte. 💪</p></div>
-<div class="fz2-hero"><div class="fz2-hero-copy"><span class="pill">⚡ TON COACH SPORTIF</span><h2>Repousse tes limites.</h2><p>Running, musculation et nutrition réunis dans un seul espace pour suivre tes progrès et garder le cap.</p><div class="fz2-hero-actions"><button class="btn" onclick="showPage('course')">▶ Démarrer une course</button><button class="btn ghost" onclick="showPage('strength')">🏋️ Séance muscu</button></div></div><div class="fz2-hero-orbit" aria-hidden="true"><div class="fz2-orbit-ring"></div><strong>FZ<span>2.0</span></strong><small>NO LIMITS</small></div></div>
+<div class="fz2-greeting"><div class="eyebrow">FITZONE 2.1 · TON ESPACE SPORTIF</div><h1 class="page-title">Bienvenue dans FITZONE <span>2.0</span></h1><p class="sub">Prêt à te dépasser ? Chaque effort compte. 💪</p></div>
+<div class="fz2-hero"><div class="fz2-hero-copy"><span class="pill">⚡ TON COACH SPORTIF</span><h2>Repousse tes limites.</h2><p>Running, musculation et nutrition réunis dans un seul espace pour suivre tes progrès et garder le cap.</p><div class="fz2-hero-actions"><button class="btn" onclick="showPage('course')">▶ Démarrer une course</button><button class="btn ghost" onclick="showPage('strength')">🏋️ Séance muscu</button></div></div><div class="fz2-hero-orbit" aria-hidden="true"><div class="fz2-orbit-ring"></div><strong>FZ<span>2.1</span></strong><small>NO LIMITS</small></div></div>
 <div class="section-head"><h2>Mon activité</h2><span>Cette période</span></div>
 <div class="grid2">
 <div class="stat"><div class="stat-top">⚖️ Poids actuel <span class="stat-icon">●</span></div><div class="value" id="homeWeight">-- <span class="unit">kg</span></div><div class="change">Dernière mesure</div></div>
@@ -250,7 +265,7 @@ body{background:radial-gradient(ellipse at 50% -20%,#174b7d 0,#091a30 36%,#03071
 <div id="nutritionFollow" class="subpage" style="display:none"><div class="screen-cover stats" data-symbol="🍽️"><span class="pill">MON SUIVI ALIMENTAIRE</span><h2>Garde un œil sur tes repas</h2><p>Retrouve les aliments et les calories que tu as renseignés.</p></div><div class="mini-stats"><div class="mini-stat"><span>Calories aujourd’hui</span><strong id="followTodayCalories">0 kcal</strong></div><div class="mini-stat"><span>Repas aujourd’hui</span><strong id="followTodayMeals">0</strong></div></div><div class="card"><h3>Mes apports enregistrés</h3><div class="value" id="mealTotal">0 <span class="unit">kcal</span></div><div id="mealList" class="empty">Aucun repas ajouté.</div></div></div></section>
 
 <section class="panel" id="coach">
-<div class="eyebrow">COACHING PERSONNALISÉ · FITZONE 2.0</div>
+<div class="eyebrow">COACHING PERSONNALISÉ · FITZONE 2.1</div>
 <h1 class="page-title">🤖 Mon coach FITZONE</h1>
 <p class="sub">Des conseils calculés à partir de tes activités, repas et indicateurs de récupération enregistrés sur cet appareil.</p>
 <div class="screen-cover stats"><span class="pill">⚡ TON COACH DU JOUR</span><h2 id="coachDailyTitle">Construisons ta régularité.</h2><p id="coachDailySummary">Enregistre tes activités et tes repas pour obtenir un bilan personnalisé.</p></div>
@@ -730,7 +745,7 @@ refresh();
 if(window.FITZONE_NATIVE){setInterval(syncNativeGps,1500);setTimeout(syncNativeGps,1200)}
 if(!window.fitZoneReminderTimer){window.fitZoneReminderTimer=setInterval(checkFitZoneReminders,30000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkFitZoneReminders();});}
 </script>
-/* FITZONE 2.0 — suivi des charges, répétitions et progression */
+/* FITZONE 2.1 — suivi des charges, répétitions et progression */
 function renderStrengthProgress(){const host=document.getElementById('strengthLive');if(!host)return;let panel=document.getElementById('strengthProgressHistory');if(!panel){panel=document.createElement('div');panel.id='strengthProgressHistory';panel.className='card';host.after(panel)}const rows=[];const logs=data.workouts.filter(w=>Array.isArray(w.exerciseLoads)&&w.exerciseLoads.length);const latest={};logs.forEach(w=>w.exerciseLoads.forEach(x=>{if(x.exercise&&x.kg>0){const prev=latest[x.exercise];if(!prev||recoveryDateValue(w.date)>=recoveryDateValue(prev.date))latest[x.exercise]={kg:x.kg,reps:x.reps||0,date:w.date}}}));Object.entries(latest).sort((a,b)=>a[0].localeCompare(b[0])).forEach(([name,x])=>{const previous=[];logs.forEach(w=>w.exerciseLoads.forEach(y=>{if(y.exercise===name&&y.kg>0)previous.push({kg:y.kg,reps:y.reps||0,date:w.date})}));const best=Math.max(...previous.map(v=>v.kg));rows.push('<div class="list-row"><strong>'+name+'</strong><span>'+x.kg+' kg'+(x.reps?' × '+x.reps+' rép.':'')+' · '+x.date+'</span><small>Meilleure charge enregistrée : '+best+' kg</small></div>')});panel.innerHTML='<h3>📈 Ma progression musculaire</h3><p class="strength-note">Dernières charges et répétitions saisies par exercice.</p>'+(rows.length?rows.join(''):'<p class="strength-note">Tes progrès apparaîtront ici après ta première séance guidée avec charges ou répétitions renseignées.</p>');}
 document.addEventListener('DOMContentLoaded',()=>{setTimeout(renderStrengthProgress,0)});
 
