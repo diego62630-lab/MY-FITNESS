@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#050914"><meta name="fitzone-version" content="2.3.0"><title>FITZONE</title>
+<meta name="theme-color" content="#050914"><meta name="fitzone-version" content="2.4.0"><title>FITZONE</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
 :root{--bg:#050914;--panel:#0d1728;--panel2:#12213a;--line:#1d3556;--muted:#91a5c1;--white:#f5f8ff;--blue:#087cff;--cyan:#32d9ff;--green:#ffd43b;--purple:#8e7bff}
@@ -223,8 +223,8 @@ body{background:radial-gradient(ellipse at 50% -20%,#174b7d 0,#091a30 36%,#03071
 <header class="top"><img class="brand-logo" src="logo-v2.svg" alt="FITZONE"><button class="profile-dot" id="homeProfileAvatar" onclick="showPage('profile')" aria-label="Ouvrir mon profil">👤</button></header>
 
 <section class="panel active" id="home">
-<div class="fz2-greeting"><div class="eyebrow">FITZONE 2.1 · TON ESPACE SPORTIF</div><h1 class="page-title">Bienvenue dans FITZONE <span>2.0</span></h1><p class="sub">Prêt à te dépasser ? Chaque effort compte. 💪</p></div>
-<div class="fz2-hero"><div class="fz2-hero-copy"><span class="pill">⚡ TON COACH SPORTIF</span><h2>Repousse tes limites.</h2><p>Running, musculation et nutrition réunis dans un seul espace pour suivre tes progrès et garder le cap.</p><div class="fz2-hero-actions"><button class="btn" onclick="showPage('course')">▶ Démarrer une course</button><button class="btn ghost" onclick="showPage('strength')">🏋️ Séance muscu</button></div></div><div class="fz2-hero-orbit" aria-hidden="true"><div class="fz2-orbit-ring"></div><strong>FZ<span>2.1</span></strong><small>NO LIMITS</small></div></div>
+<div class="fz2-greeting"><div class="eyebrow">FITZONE 2.4 · TON ESPACE SPORTIF</div><h1 class="page-title">Bienvenue dans FITZONE <span>2.0</span></h1><p class="sub">Prêt à te dépasser ? Chaque effort compte. 💪</p></div>
+<div class="fz2-hero"><div class="fz2-hero-copy"><span class="pill">⚡ TON COACH SPORTIF</span><h2>Repousse tes limites.</h2><p>Running, musculation et nutrition réunis dans un seul espace pour suivre tes progrès et garder le cap.</p><div class="fz2-hero-actions"><button class="btn" onclick="showPage('course')">▶ Démarrer une course</button><button class="btn ghost" onclick="showPage('strength')">🏋️ Séance muscu</button></div></div><div class="fz2-hero-orbit" aria-hidden="true"><div class="fz2-orbit-ring"></div><strong>FZ<span>2.4</span></strong><small>NO LIMITS</small></div></div>
 <div class="section-head"><h2>Mon activité</h2><span>Cette période</span></div>
 <div class="grid2">
 <div class="stat"><div class="stat-top">⚖️ Poids actuel <span class="stat-icon">●</span></div><div class="value" id="homeWeight">-- <span class="unit">kg</span></div><div class="change">Dernière mesure</div></div>
@@ -769,6 +769,33 @@ document.addEventListener('DOMContentLoaded',()=>{setTimeout(renderStrengthProgr
 .demo-step b{display:block;color:#61c7ff;font-size:11px;margin-bottom:5px}
 .demo-step span,.demo-tip{font-size:12px;line-height:1.5;color:#c3d5e9}
 .demo-tip{padding:11px;border-left:3px solid #27aaff;background:#10243a;border-radius:8px;margin-top:9px}
+
+/* FITZONE 2.4 — accent or visible sur le tableau de bord */
+.fz2-greeting .eyebrow{
+ color:#ffd84d;border-color:#ffd84d;background:linear-gradient(90deg,#ffd43b20,#ffd43b08);
+ box-shadow:0 0 16px #ffd43b20
+}
+.fz2-greeting .eyebrow:before{content:"✦ ";color:#ffe36b}
+.fz2-greeting .page-title span{
+ color:#ffd43b;text-shadow:0 0 20px #ffd43b66
+}
+.fz2-hero{
+ border-color:#e8b92f;
+ background:linear-gradient(112deg,#123b68 0%,#102b49 48%,#171d2a 100%);
+ box-shadow:0 0 28px #087cff2b,0 0 22px #ffd43b18,inset 0 0 28px #168bff17
+}
+.fz2-hero:before{border-color:#ffd84d88;box-shadow:0 0 0 14px #ffd43b16,0 0 0 29px #ffd43b0c}
+.fz2-orbit-ring{border-color:#ffd84d88!important;box-shadow:0 0 20px #ffd43b35!important}
+.fz2-hero-orbit strong span{color:#ffd43b!important;text-shadow:0 0 15px #ffd43b88}
+.fz2-hero-orbit small{color:#ffe28a!important}
+.fz2-hero .pill{
+ color:#ffe28a;border-color:#d6a82f;background:linear-gradient(90deg,#ffd43b24,#ffd43b0a)
+}
+#home .stat:nth-child(4){border-color:#8b6b22;box-shadow:inset 0 0 18px #ffd43b12}
+#home .stat:nth-child(4) .stat-icon,
+#home .stat:nth-child(4) .value,
+#home .stat:nth-child(4) .change{color:#ffd84d}
+#home .progress-card-head span{color:#ffd84d}
 </style>
 <div id="exerciseDemoModal" role="dialog" aria-modal="true" aria-label="Démonstration exercice" onclick="if(event.target===this)closeExerciseDemo()">
  <div class="exercise-demo-sheet">
