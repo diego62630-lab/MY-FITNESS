@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#050914"><meta name="fitzone-version" content="2.4.0"><title>FITZONE</title>
+<meta name="theme-color" content="#050914"><meta name="fitzone-version" content="2.4.1"><title>FITZONE</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
 :root{--bg:#050914;--panel:#0d1728;--panel2:#12213a;--line:#1d3556;--muted:#91a5c1;--white:#f5f8ff;--blue:#087cff;--cyan:#32d9ff;--green:#ffd43b;--purple:#8e7bff}
@@ -745,10 +745,6 @@ refresh();
 if(window.FITZONE_NATIVE){setInterval(syncNativeGps,1500);setTimeout(syncNativeGps,1200)}
 if(!window.fitZoneReminderTimer){window.fitZoneReminderTimer=setInterval(checkFitZoneReminders,30000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkFitZoneReminders();});}
 </script>
-/* FITZONE 2.1 — suivi des charges, répétitions et progression */
-function renderStrengthProgress(){const host=document.getElementById('strengthLive');if(!host)return;let panel=document.getElementById('strengthProgressHistory');if(!panel){panel=document.createElement('div');panel.id='strengthProgressHistory';panel.className='card';host.after(panel)}const rows=[];const logs=data.workouts.filter(w=>Array.isArray(w.exerciseLoads)&&w.exerciseLoads.length);const latest={};logs.forEach(w=>w.exerciseLoads.forEach(x=>{if(x.exercise&&x.kg>0){const prev=latest[x.exercise];if(!prev||recoveryDateValue(w.date)>=recoveryDateValue(prev.date))latest[x.exercise]={kg:x.kg,reps:x.reps||0,date:w.date}}}));Object.entries(latest).sort((a,b)=>a[0].localeCompare(b[0])).forEach(([name,x])=>{const previous=[];logs.forEach(w=>w.exerciseLoads.forEach(y=>{if(y.exercise===name&&y.kg>0)previous.push({kg:y.kg,reps:y.reps||0,date:w.date})}));const best=Math.max(...previous.map(v=>v.kg));rows.push('<div class="list-row"><strong>'+name+'</strong><span>'+x.kg+' kg'+(x.reps?' × '+x.reps+' rép.':'')+' · '+x.date+'</span><small>Meilleure charge enregistrée : '+best+' kg</small></div>')});panel.innerHTML='<h3>📈 Ma progression musculaire</h3><p class="strength-note">Dernières charges et répétitions saisies par exercice.</p>'+(rows.length?rows.join(''):'<p class="strength-note">Tes progrès apparaîtront ici après ta première séance guidée avec charges ou répétitions renseignées.</p>');}
-document.addEventListener('DOMContentLoaded',()=>{setTimeout(renderStrengthProgress,0)});
-
 <style>
 /* FITZONE 2.1 — fiches de démonstration des exercices */
 .exercise-video-box{margin:13px 0;padding:10px;border:1px solid #28547b;border-radius:14px;background:#071727}.exercise-video-frame{width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#000;display:block}.exercise-video-caption{font-size:11px;color:#a9c5df;line-height:1.45;margin:8px 2px 2px}.exercise-video-link{display:inline-flex;margin-top:8px;padding:9px 12px;border-radius:9px;background:#14385a;border:1px solid #367eb8;color:#d9f0ff;text-decoration:none;font-size:12px;font-weight:800}
