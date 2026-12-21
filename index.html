@@ -145,6 +145,22 @@ body{background:radial-gradient(ellipse at 50% -18%,#16477a 0,#091a31 34%,#03081
 #course .subsection-title,#strength .subsection-title{color:#54caff;letter-spacing:.3px}
 #course .btn,#strength .btn{border-radius:12px}
 @media(max-width:380px){#course .screen-cover h2,#strength .screen-cover h2{font-size:23px}#course .gps-dashboard{padding:10px}}
+
+/* FITZONE 2.0 — mobile hero spacing refinement */
+.fz2-hero{isolation:isolate}
+.fz2-hero-copy{max-width:100%;width:100%;padding-right:0}
+.fz2-hero p{max-width:100%;position:relative;z-index:2}
+.fz2-hero-orbit{z-index:0;opacity:.22;right:12px;top:72%;pointer-events:none}
+.fz2-hero-actions{position:relative;z-index:3}
+@media(max-width:700px){
+ .fz2-hero{min-height:0;padding:18px}
+ .fz2-hero-copy{max-width:100%;width:100%}
+ .fz2-hero h2{max-width:100%;font-size:clamp(22px,6vw,26px)}
+ .fz2-hero p{max-width:100%;font-size:12px;line-height:1.6}
+ .fz2-hero-orbit{width:94px;height:94px;right:9px;top:auto;bottom:15px;transform:none;opacity:.16}
+ .fz2-hero-orbit strong{font-size:20px}
+ .fz2-hero-actions{max-width:100%}
+}
 </style></head>
 <body><main class="app">
 <header class="top"><img class="brand-logo" src="logo-v2.svg" alt="FITZONE"><button class="profile-dot" id="homeProfileAvatar" onclick="showPage('profile')" aria-label="Ouvrir mon profil">👤</button></header>
