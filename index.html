@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#050914"><title>FITZONE</title>
+<meta name="theme-color" content="#050914"><meta name="fitzone-version" content="2.1.0"><title>FITZONE</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
 :root{--bg:#050914;--panel:#0d1728;--panel2:#12213a;--line:#1d3556;--muted:#91a5c1;--white:#f5f8ff;--blue:#087cff;--cyan:#32d9ff;--green:#9cff00;--purple:#8e7bff}
@@ -181,7 +181,29 @@ body{background:radial-gradient(ellipse at 50% -18%,#16477a 0,#091a31 34%,#03081
 #coach .macro-grid .btn{min-width:0;padding:11px 8px;font-size:11px}
 #coach .field input{width:100%}
 @media(max-width:360px){.nav{gap:1px}.nav button{font-size:7px;padding-left:0;padding-right:0}.nav button b{font-size:15px}}
-</style></head>
+</style><style id="fitzone-v21-style">
+/* FITZONE 2.1 — refresh visuel et repère de version */
+:root{--blue:#078cff;--cyan:#32d9ff}
+body{background:radial-gradient(ellipse at 50% -20%,#174b7d 0,#091a30 36%,#030711 78%)}
+.top{height:54px}
+.brand-logo{width:218px;filter:drop-shadow(0 0 15px #087cff77)}
+#home .fz2-greeting{padding:9px 3px 5px}
+#home .fz2-greeting .eyebrow{color:#4fc5ff;letter-spacing:2.4px}
+#home .fz2-greeting .page-title{font-size:clamp(27px,7vw,32px);line-height:1.08}
+#home .fz2-hero{min-height:205px;border:1px solid #269fff;background:linear-gradient(125deg,#174675 0%,#0d2949 48%,#071426 100%);box-shadow:0 0 32px #087cff35,inset 0 0 28px #168bff20}
+#home .fz2-hero h2{font-size:29px}
+#home .fz2-hero-orbit{opacity:.32}
+#strength .screen-cover{min-height:175px}
+#strength .screen-cover h2{font-size:28px}
+#strength .program-choice-btn{border:1px solid #2878bd;background:linear-gradient(145deg,#12375d,#09182b);box-shadow:0 10px 24px #0005}
+#strength .program-choice-btn.selected{border-color:#35c5ff;box-shadow:0 0 20px #078cff55}
+.exercise-demo-sheet{border-color:#269fff;background:linear-gradient(145deg,#102b49,#061322);box-shadow:0 18px 60px #000d,0 0 25px #078cff22}
+.exercise-video-box{border-color:#23659a;background:linear-gradient(145deg,#0d2742,#071626)}
+.exercise-video-link{display:flex;justify-content:center;text-align:center;background:linear-gradient(100deg,#087cff,#0756b1);border-color:#38baff;color:#fff;box-shadow:0 5px 16px #078cff33}
+.exercise-demo-btn{border-color:#2798ed;background:linear-gradient(110deg,#123d66,#0b2540);color:#e0f4ff}
+@media(max-width:380px){.brand-logo{width:190px}#home .fz2-hero{padding:16px}#home .fz2-hero h2{font-size:24px}}
+</style>
+</head>
 <body><main class="app">
 <header class="top"><img class="brand-logo" src="logo-v2.svg" alt="FITZONE"><button class="profile-dot" id="homeProfileAvatar" onclick="showPage('profile')" aria-label="Ouvrir mon profil">👤</button></header>
 
@@ -801,9 +823,48 @@ const videoCatalog=[
 {match:['Tirage vertical poitrine'],id:'QCt8kf-4imI',title:'Comment utiliser le tirage vertical (Lat Pulldown)',channel:'Bodykev Coaching',note:'Démonstration en français : réglage, position et exécution.'},
 {match:['Rowing assis à la poulie','Tirage horizontal machine'],id:'qALjRE1HgkU',title:'Rowing assis à la poulie basse',channel:'TeamSuperPhysique',note:'Démonstration technique en français.'},
 {match:['Curl biceps haltères'],id:'83pwAoCOhEs',title:'Curl avec haltères',channel:'TeamSuperPhysique',note:'Démonstration technique en français.'},
-{match:['Curl pupitre'],id:'wBvTNeXcbxQ',title:'Technique biceps – variante de curl',channel:'Enzo TV',note:'Vidéo en français ; variante proche, le mouvement exact peut différer.'}
+{match:['Curl pupitre'],id:'wBvTNeXcbxQ',title:'Technique biceps – variante de curl',channel:'Enzo TV',note:'Vidéo en français ; variante proche, le mouvement exact peut différer.'},
+{match:['Développé incliné avec haltères'],url:'https://www.rxfitnesslab.com/fr/exercises/incline-db-benchpress',title:'Développé incliné aux haltères',channel:'RX Fitness Lab',note:'Fiche française avec démonstration vidéo, consignes et erreurs fréquentes.'},
+{match:['Pompes'],url:'https://www.rxfitnesslab.com/fr/exercises/push-ups',title:'Pompes',channel:'RX Fitness Lab',note:'Fiche française avec démonstration vidéo et technique.'},
+{match:['Développé couché'],url:'https://www.rxfitnesslab.com/fr/exercises/flat-barbell-benchpress',title:'Développé couché à la barre',channel:'RX Fitness Lab',note:'Fiche française avec démonstration vidéo et consignes de sécurité.'},
+{match:['Élévations latérales'],url:'https://www.rxfitnesslab.com/fr/exercises/dumbbell-lateral-raise',title:'Élévations latérales aux haltères',channel:'RX Fitness Lab',note:'Fiche française avec démonstration vidéo.'},
+{match:['Oiseau / reverse fly'],url:'https://www.rxfitnesslab.com/fr/exercises/dumbbell-reverse-fly',title:'Oiseau aux haltères buste penché',channel:'RX Fitness Lab',note:'Fiche française avec démonstration vidéo.'},
+{match:['Développé épaules machine'],url:'https://www.rxfitnesslab.com/fr/exercises/db-shoulder-press',title:'Développé épaules aux haltères',channel:'RX Fitness Lab',note:'Démonstration française d’un mouvement proche ; la machine peut différer.'},
+{match:['Curl à la barre EZ'],url:'https://www.rxfitnesslab.com/fr/exercises/barbell-curl',title:'Curl à la barre',channel:'RX Fitness Lab',note:'Fiche française avec démonstration vidéo ; prise barre droite/EZ à adapter.'},
+{match:['Extension triceps à la poulie'],url:'https://www.rxfitnesslab.com/fr/exercises/triceps-pushdown-1',title:'Extension triceps à la poulie haute',channel:'RX Fitness Lab',note:'Fiche française avec démonstration vidéo.'},
+{match:['Extension triceps au-dessus de la tête'],url:'https://www.rxfitnesslab.com/fr/exercises/overhead-triceps-extension',title:'Extension triceps au-dessus de la tête',channel:'RX Fitness Lab',note:'Fiche française avec démonstration vidéo.'},
+{match:['Soulevé de terre roumain'],url:'https://www.rxfitnesslab.com/fr/exercises/romanian-db-deadlift',title:'Soulevé de terre roumain aux haltères',channel:'RX Fitness Lab',note:'Fiche française avec démonstration vidéo.'},
+{match:['Presse à cuisses'],url:'https://www.rxfitnesslab.com/fr/exercises/horizontal-leg-press-legs-up',title:'Presse à cuisses',channel:'RX Fitness Lab',note:'Fiche française avec démonstration vidéo ; position des pieds à adapter.'},
+{match:['Abduction de hanches'],url:'https://www.rxfitnesslab.com/fr/exercises/seated-hip-abduction-1',title:'Abduction de hanches à la machine',channel:'RX Fitness Lab',note:'Fiche française avec démonstration vidéo.'},
+{match:['Hip thrust'],url:'https://davidcosta.fr/videos/',title:'Bibliothèque vidéo – Hip thrust',channel:'David Costa',note:'Bibliothèque française de démonstrations, rubrique cuisses et fessiers.'},
+{match:['Face pull'],url:'https://davidcosta.fr/videos/',title:'Bibliothèque vidéo – Face pull',channel:'David Costa',note:'Bibliothèque française de démonstrations, rubrique dos et épaules.'},
+{match:['Curl à la poulie','Extension triceps unilatérale','Kickback à la poulie'],url:'https://davidcosta.fr/videos/',title:'Bibliothèque vidéo – exercices des bras',channel:'David Costa',note:'Bibliothèque française de démonstrations pour les exercices de bras.'},
+{match:['Crunch au sol','Gainage planche','Gainage latéral'],url:'https://www.eafit.com/conseils/video-exercices-abdominaux.html',title:'Démonstrations abdominaux et gainage',channel:'EAFIT',note:'Page française avec démonstrations de crunch et de gainage.'},
+{match:['Squat au poids du corps'],url:'https://www.rxfitnesslab.com/fr/exercises/barbell-back-squat',title:'Technique du squat',channel:'RX Fitness Lab',note:'Fiche française de squat ; utilise une version au poids du corps sans charge.'},
+{match:['Jambes'],url:'https://www.rxfitnesslab.com/fr/exercises/lying-leg-curl',title:'Démonstration leg curl',channel:'RX Fitness Lab',note:'Fiche française de leg curl ; sélectionne une variante confortable et sans douleur.'}
 ];
-function renderExerciseVideo(name){const item=videoCatalog.find(v=>v.match.includes(name));const mount=document.getElementById('exerciseVideoMount');const caption=document.getElementById('exerciseVideoCaption');const link=document.getElementById('exerciseVideoSearch');const q=encodeURIComponent(name+' démonstration exercice musculation en français');link.href='https://www.youtube.com/results?search_query='+q;mount.innerHTML='';if(item){const frame=document.createElement('iframe');const start=item.startBy?.[name];frame.className='exercise-video-frame';frame.title='Vidéo : '+name;frame.loading='lazy';frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';frame.src='https://www.youtube-nocookie.com/embed/'+item.id+(start?'?start='+start:'');mount.appendChild(frame);caption.textContent=item.title+' · '+item.channel+'. '+item.note;}else{const info=document.createElement('div');info.className='exercise-video-caption';info.textContent='Aucune vidéo française dédiée n’est intégrée pour cet exercice. La recherche ci-dessous est réglée pour afficher des démonstrations en français.';mount.appendChild(info);caption.textContent='Recherche ciblée : exercice exact + démonstration en français.';}}
+function renderExerciseVideo(name){
+ const item=videoCatalog.find(v=>v.match.includes(name));
+ const mount=document.getElementById('exerciseVideoMount');
+ const caption=document.getElementById('exerciseVideoCaption');
+ const link=document.getElementById('exerciseVideoSearch');
+ const q=encodeURIComponent(name+' démonstration exercice musculation en français');
+ link.href=item?.url||('https://www.youtube.com/results?search_query='+q);
+ link.textContent=item?.url?'▶ Ouvrir la démonstration en français ↗':'▶ Rechercher une vidéo en français ↗';
+ mount.innerHTML='';
+ if(item?.id){
+  const frame=document.createElement('iframe');const start=item.startBy?.[name];
+  frame.className='exercise-video-frame';frame.title='Vidéo : '+name;frame.loading='lazy';
+  frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+  frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';
+  frame.src='https://www.youtube-nocookie.com/embed/'+item.id+(start?'?start='+start:'');mount.appendChild(frame);
+ }else{
+  const info=document.createElement('div');info.className='exercise-video-caption';
+  info.textContent=item?'Une démonstration française correspondant à cet exercice est référencée ci-dessous. Ouvre la fiche pour lancer la vidéo et voir les consignes.':'La vidéo exacte n’est pas encore référencée. Une recherche ciblée en français est proposée ci-dessous.';
+  mount.appendChild(info);
+ }
+ caption.textContent=item?item.title+' · '+item.channel+'. '+item.note:'Recherche ciblée : '+name+' + démonstration en français.';
+}
 window.openExerciseDemo=function(name,group){renderExerciseVideo(name);const d=demoFor(name,group);document.getElementById('exerciseDemoTitle').textContent=name;document.getElementById('exerciseDemoStart').textContent=d[0];document.getElementById('exerciseDemoMove').textContent=d[1];document.getElementById('exerciseDemoBreath').textContent=d[2];document.getElementById('exerciseDemoAvoid').textContent=d[3];document.getElementById('exerciseDemoMuscles').textContent=d[4];document.getElementById('exerciseDemoModal').style.display='block';document.body.style.overflow='hidden'};
 window.closeExerciseDemo=function(){const m=document.getElementById('exerciseDemoModal');if(m)m.style.display='none';document.body.style.overflow=''};
 function decorateLibrary(){document.querySelectorAll('#strengthExerciseLibraryList .exercise-library-item').forEach(row=>{if(row.querySelector('.exercise-demo-btn'))return;const title=row.querySelector('strong')?.textContent||'';const group=row.dataset.group||'';const btn=document.createElement('button');btn.type='button';btn.className='exercise-demo-btn';btn.textContent='▶ Voir la démonstration';btn.onclick=e=>{e.preventDefault();e.stopPropagation();openExerciseDemo(title,group)};row.appendChild(btn);row.style.flexWrap='wrap'})}
