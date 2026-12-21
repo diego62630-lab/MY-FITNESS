@@ -79,13 +79,50 @@
 
 .hands-free-voice-button{display:none;position:fixed;right:18px;bottom:94px;z-index:9998;border:1px solid rgba(75,164,255,.55);border-radius:999px;padding:11px 16px;background:linear-gradient(120deg,#0b2b50,#075fc2);color:#fff;font-size:12px;font-weight:800;box-shadow:0 7px 22px rgba(0,100,255,.25)}
 .hands-free-voice-button.active{background:linear-gradient(120deg,#0b704e,#13a875);border-color:#5ce0ae}
+
+/* FITZONE 2.0 — premium dashboard refresh */
+:root{--blue:#0788ff;--cyan:#25d8ff;--panel:#0b1729;--line:#1d4773}
+body{background:radial-gradient(ellipse at 50% -18%,#16477a 0,#091a31 34%,#030812 76%);}
+.app{padding-top:20px}
+.top{margin-bottom:20px}
+.brand-logo{filter:drop-shadow(0 0 12px #087cff55)}
+.fz2-greeting{padding:5px 2px 2px}
+.fz2-greeting .page-title{font-size:29px;letter-spacing:-.8px;margin:9px 0 5px}
+.fz2-greeting .page-title span{color:#24baff;text-shadow:0 0 18px #0788ff88}
+.fz2-greeting .sub{margin-bottom:15px;color:#b5c9e2}
+.fz2-hero{position:relative;display:flex;align-items:center;overflow:hidden;min-height:188px;padding:19px;border:1px solid #168dff;border-radius:22px;background:linear-gradient(112deg,#123b68 0%,#0b2442 52%,#071426 100%);box-shadow:0 0 28px #087cff2b,inset 0 0 28px #168bff17}
+.fz2-hero:before{content:"";position:absolute;inset:0;background:linear-gradient(125deg,transparent 45%,#159cff0c 46%,transparent 72%);pointer-events:none}
+.fz2-hero-copy{position:relative;z-index:2;max-width:76%}
+.fz2-hero h2{font:700 26px/1.05 'Space Grotesk',sans-serif;letter-spacing:-.5px;margin:13px 0 8px;max-width:245px}
+.fz2-hero p{font-size:11px;line-height:1.55;color:#c3d9f3;max-width:250px;margin:0}
+.fz2-hero-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
+.fz2-hero-actions .btn{font-size:10px;padding:10px 11px}
+.fz2-hero-orbit{position:absolute;right:13px;top:50%;transform:translateY(-50%);width:116px;height:116px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle,#0b3156 0,#07182d 65%,#061222 100%);border:1px solid #32c5ff77;box-shadow:0 0 26px #0788ff66,inset 0 0 25px #0788ff33;color:#dff7ff}
+.fz2-hero-orbit:before,.fz2-hero-orbit:after{content:"";position:absolute;border:1px solid #22baff55;border-radius:50%;inset:-9px;transform:rotate(-25deg) scaleY(.55)}
+.fz2-hero-orbit:after{inset:-17px;transform:rotate(38deg) scaleY(.55);border-color:#168cff44}
+.fz2-hero-orbit strong{font:800 25px 'Space Grotesk';text-shadow:0 0 15px #1bbaff}
+.fz2-hero-orbit strong span{color:#20c5ff}
+.fz2-hero-orbit small{font-size:8px;letter-spacing:2px;color:#7bcfff;margin-top:3px}
+.section-head{margin-top:24px}
+.stat,.tile,.card,.progress-card{border-color:#20466e;box-shadow:0 8px 22px #0003,inset 0 0 18px #178bff0b}
+.stat{background:linear-gradient(145deg,#122844,#091626)}
+.stat .value{color:#f5fbff;text-shadow:0 0 15px #168bff22}
+.stat .change{color:#50d9ff}
+.progress-card{background:linear-gradient(145deg,#10233b,#091524);border-radius:17px}
+.tile{background:linear-gradient(145deg,#142c49,#0a1728)}
+.tile:active,.btn:active{transform:scale(.985)}
+.nav{gap:5px}
+.nav button{transition:background .2s,color .2s,transform .2s}
+.nav button.active{background:linear-gradient(180deg,#124b80,#0a2039);border-color:#2b8fe0;color:#6bcaff;box-shadow:0 0 18px #0788ff35}
+.global-voice-button{box-shadow:0 0 24px #078cff66,0 6px 20px #0008}
+@media(max-width:380px){.fz2-hero{padding:15px;min-height:178px}.fz2-hero-copy{max-width:79%}.fz2-hero h2{font-size:22px}.fz2-hero-orbit{width:88px;height:88px;right:8px}.fz2-hero-orbit strong{font-size:20px}.fz2-hero-actions .btn{padding:9px 8px;font-size:9px}}
 </style></head>
 <body><main class="app">
 <header class="top"><img class="brand-logo" src="logo-v2.svg" alt="FITZONE"><button class="profile-dot" id="homeProfileAvatar" onclick="showPage('profile')" aria-label="Ouvrir mon profil">👤</button></header>
 
 <section class="panel active" id="home">
-<div class="eyebrow">TON ESPACE SPORTIF</div><h1 class="page-title">Bienvenue dans FITZONE</h1><p class="sub">Plus fort chaque jour. On avance ensemble ! 💪</p>
-<div class="hero"><span class="pill">⚡ TON OBJECTIF</span><h2>Chaque effort te rapproche du but.</h2><p>Construis ta régularité et mesure tes progrès, séance après séance.</p><button class="btn green" onclick="showPage('course')">▶ Commencer ma séance</button></div>
+<div class="fz2-greeting"><div class="eyebrow">FITZONE 2.0 · TON ESPACE SPORTIF</div><h1 class="page-title">Bienvenue dans FITZONE <span>2.0</span></h1><p class="sub">Prêt à te dépasser ? Chaque effort compte. 💪</p></div>
+<div class="fz2-hero"><div class="fz2-hero-copy"><span class="pill">⚡ TON COACH SPORTIF</span><h2>Repousse tes limites.</h2><p>Running, musculation et nutrition réunis dans un seul espace pour suivre tes progrès et garder le cap.</p><div class="fz2-hero-actions"><button class="btn" onclick="showPage('course')">▶ Démarrer une course</button><button class="btn ghost" onclick="showPage('strength')">🏋️ Séance muscu</button></div></div><div class="fz2-hero-orbit" aria-hidden="true"><div class="fz2-orbit-ring"></div><strong>FZ<span>2.0</span></strong><small>NO LIMITS</small></div></div>
 <div class="section-head"><h2>Mon activité</h2><span>Cette période</span></div>
 <div class="grid2">
 <div class="stat"><div class="stat-top">⚖️ Poids actuel <span class="stat-icon">●</span></div><div class="value" id="homeWeight">-- <span class="unit">kg</span></div><div class="change">Dernière mesure</div></div>
