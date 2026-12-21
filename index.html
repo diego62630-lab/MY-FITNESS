@@ -711,4 +711,97 @@ if(!window.fitZoneReminderTimer){window.fitZoneReminderTimer=setInterval(checkFi
 /* FITZONE 2.0 — suivi des charges, répétitions et progression */
 function renderStrengthProgress(){const host=document.getElementById('strengthLive');if(!host)return;let panel=document.getElementById('strengthProgressHistory');if(!panel){panel=document.createElement('div');panel.id='strengthProgressHistory';panel.className='card';host.after(panel)}const rows=[];const logs=data.workouts.filter(w=>Array.isArray(w.exerciseLoads)&&w.exerciseLoads.length);const latest={};logs.forEach(w=>w.exerciseLoads.forEach(x=>{if(x.exercise&&x.kg>0){const prev=latest[x.exercise];if(!prev||recoveryDateValue(w.date)>=recoveryDateValue(prev.date))latest[x.exercise]={kg:x.kg,reps:x.reps||0,date:w.date}}}));Object.entries(latest).sort((a,b)=>a[0].localeCompare(b[0])).forEach(([name,x])=>{const previous=[];logs.forEach(w=>w.exerciseLoads.forEach(y=>{if(y.exercise===name&&y.kg>0)previous.push({kg:y.kg,reps:y.reps||0,date:w.date})}));const best=Math.max(...previous.map(v=>v.kg));rows.push('<div class="list-row"><strong>'+name+'</strong><span>'+x.kg+' kg'+(x.reps?' × '+x.reps+' rép.':'')+' · '+x.date+'</span><small>Meilleure charge enregistrée : '+best+' kg</small></div>')});panel.innerHTML='<h3>📈 Ma progression musculaire</h3><p class="strength-note">Dernières charges et répétitions saisies par exercice.</p>'+(rows.length?rows.join(''):'<p class="strength-note">Tes progrès apparaîtront ici après ta première séance guidée avec charges ou répétitions renseignées.</p>');}
 document.addEventListener('DOMContentLoaded',()=>{setTimeout(renderStrengthProgress,0)});
+
+<style>
+/* FITZONE 2.1 — fiches de démonstration des exercices */
+.exercise-demo-btn{border:1px solid #2878bd;background:linear-gradient(110deg,#102f50,#0c2440);color:#bfe5ff;border-radius:10px;padding:8px 11px;font-size:11px;font-weight:800;margin:7px 0 2px}
+.exercise-demo-btn:active{transform:scale(.98)}
+#exerciseDemoModal{display:none;position:fixed;inset:0;z-index:10020;background:rgba(1,7,16,.88);padding:16px;overflow:auto;backdrop-filter:blur(8px)}
+.exercise-demo-sheet{max-width:480px;margin:5vh auto 25px;background:linear-gradient(145deg,#102440,#071321);border:1px solid #3184c5;border-radius:20px;padding:17px;box-shadow:0 15px 55px #000b}
+.exercise-demo-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.exercise-demo-close{border:1px solid #355879;background:#142b46;color:#fff;border-radius:10px;padding:8px 11px}
+.exercise-demo-visual{margin:14px 0;padding:13px;border:1px solid #244e76;border-radius:15px;background:radial-gradient(circle at 50% 20%,#193e64,#09182a 72%)}
+.exercise-demo-visual svg{width:100%;height:160px;display:block}
+.exercise-demo-visual .move-arrow{stroke:#42c7ff;stroke-width:4;stroke-linecap:round;stroke-dasharray:7 7;animation:demoDash 1.2s linear infinite}
+@keyframes demoDash{to{stroke-dashoffset:-28}}
+.demo-pose{stroke:#d9efff;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.demo-joint{fill:#35baff;stroke:#d9efff;stroke-width:2}
+.demo-steps{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.demo-step{padding:12px;border:1px solid #24466a;border-radius:12px;background:#0b1b2e}
+.demo-step b{display:block;color:#61c7ff;font-size:11px;margin-bottom:5px}
+.demo-step span,.demo-tip{font-size:12px;line-height:1.5;color:#c3d5e9}
+.demo-tip{padding:11px;border-left:3px solid #27aaff;background:#10243a;border-radius:8px;margin-top:9px}
+</style>
+<div id="exerciseDemoModal" role="dialog" aria-modal="true" aria-label="Démonstration exercice" onclick="if(event.target===this)closeExerciseDemo()">
+ <div class="exercise-demo-sheet">
+  <div class="exercise-demo-top"><div><div class="eyebrow">DÉMONSTRATION GUIDÉE</div><h2 id="exerciseDemoTitle" class="page-title" style="font-size:21px"></h2></div><button class="exercise-demo-close" onclick="closeExerciseDemo()">✕</button></div>
+  <div class="exercise-demo-visual"><div class="pill">↗️ POSITION DE DÉPART → MOUVEMENT</div>
+   <svg viewBox="0 0 320 160" role="img" aria-label="Schéma illustratif du mouvement">
+    <g class="demo-pose"><circle class="demo-joint" cx="70" cy="27" r="11"/><path d="M70 39 L70 91 M70 53 L43 76 L30 99 M70 53 L97 76 L110 99 M70 91 L48 132 M70 91 L92 132"/></g>
+    <path class="move-arrow" d="M135 78 H185 M175 68 L185 78 L175 88" fill="none"/>
+    <g class="demo-pose"><circle class="demo-joint" cx="250" cy="27" r="11"/><path d="M250 39 L250 91 M250 53 L220 43 L207 22 M250 53 L280 43 L293 22 M250 91 L228 132 M250 91 L272 132"/></g>
+   </svg>
+   <div class="strength-note">Schéma pédagogique simplifié : suis les consignes ci-dessous et adapte l'amplitude à ta mobilité.</div>
+  </div>
+  <div class="demo-steps"><div class="demo-step"><b>1 · POSITION</b><span id="exerciseDemoStart"></span></div><div class="demo-step"><b>2 · MOUVEMENT</b><span id="exerciseDemoMove"></span></div></div>
+  <div class="demo-tip"><b>Respiration :</b> <span id="exerciseDemoBreath"></span></div>
+  <div class="demo-tip"><b>À éviter :</b> <span id="exerciseDemoAvoid"></span></div>
+  <div class="demo-tip"><b>Muscles ciblés :</b> <span id="exerciseDemoMuscles"></span></div>
+  <p class="strength-note">Commence léger, contrôle le retour et arrête si tu ressens une douleur vive ou inhabituelle.</p>
+  <button class="btn wide" onclick="closeExerciseDemo()">J'ai compris</button>
+ </div>
+</div>
+<script>
+(function(){
+const originalLibraryRender=window.renderStrengthLibrary;
+const originalStartSession=window.startStrengthSession;
+const demoData={
+ 'Développé poitrine à la machine':['Dos calé contre le dossier, poignées à hauteur de poitrine, pieds stables.','Pousse les poignées vers l’avant sans verrouiller brutalement les coudes, puis reviens lentement.','Souffle en poussant, inspire au retour.','Décoller le dos, hausser les épaules ou laisser les coudes partir trop loin derrière.','Pectoraux, triceps et deltoïdes antérieurs.'],
+ 'Développé couché':['Allongé, pieds au sol, omoplates rapprochées, barre au-dessus de la poitrine.','Descends la barre avec contrôle vers le bas des pectoraux puis pousse verticalement.','Inspire à la descente, souffle à la poussée.','Rebondir sur la poitrine ou cambrer excessivement le bas du dos.','Pectoraux, triceps et épaules avant.'],
+ 'Développé incliné avec haltères':['Banc incliné modérément, haltères au-dessus du haut de la poitrine, poignets alignés.','Descends les haltères de chaque côté puis remonte sans les cogner.','Inspire en descendant, souffle en poussant.','Descendre trop bas ou laisser les poignets se casser.','Haut des pectoraux, triceps et épaules avant.'],
+ 'Écarté pec-deck':['Dos en appui, coudes légèrement fléchis et réglés à hauteur de poitrine.','Rapproche les bras devant toi, marque une courte pause puis ouvre lentement.','Souffle en rapprochant, inspire en ouvrant.','Prendre trop lourd ou transformer le mouvement en poussée.','Pectoraux.'],
+ 'Pompes':['Mains légèrement plus larges que les épaules, corps aligné de la tête aux talons.','Descends la poitrine entre les mains puis repousse le sol. Variante possible sur les genoux.','Inspire en descendant, souffle en remontant.','Laisser tomber le bassin ou écarter exagérément les coudes.','Pectoraux, triceps et gainage.'],
+ 'Tirage vertical poitrine':['Assis, cuisses calées, prise confortable un peu plus large que les épaules.','Tire la barre vers le haut de la poitrine en abaissant les coudes, puis remonte lentement.','Souffle en tirant, inspire en remontant.','Tirer derrière la nuque ou se balancer fortement.','Grand dorsal, biceps et haut du dos.'],
+ 'Rowing assis à la poulie':['Assis, buste droit, genoux souples, bras tendus sans arrondir le dos.','Ramène la poignée vers le nombril en rapprochant les omoplates, puis tends les bras.','Souffle en tirant, inspire au retour.','Arrondir le dos ou donner des à-coups avec le buste.','Dos moyen, grand dorsal et biceps.'],
+ 'Rowing haltère à un bras':['Une main en appui sur un banc, dos neutre, haltère sous l’épaule.','Tire le coude vers la hanche sans tourner le buste, puis redescends.','Souffle en tirant, inspire en descendant.','Tourner le tronc ou tirer l’épaule vers l’oreille.','Grand dorsal, rhomboïdes et biceps.'],
+ 'Développé épaules machine':['Dos soutenu, poignées au niveau des oreilles, poignets dans l’axe des avant-bras.','Pousse au-dessus de la tête dans une amplitude confortable, puis redescends lentement.','Souffle en poussant, inspire au retour.','Cambrer fortement ou descendre les coudes trop bas si l’épaule gêne.','Deltoïdes et triceps.'],
+ 'Élévations latérales':['Debout, haltères le long du corps, coudes légèrement fléchis.','Lève les bras sur les côtés jusqu’à hauteur confortable, puis redescends lentement.','Souffle en levant, inspire en descendant.','Élan du corps ou hausser les épaules.','Deltoïde moyen.'],
+ 'Oiseau / reverse fly':['Buste incliné ou poitrine contre le dossier, bras devant toi, coudes souples.','Ouvre les bras sur les côtés en rapprochant les omoplates, puis reviens lentement.','Souffle en ouvrant, inspire au retour.','Prendre trop lourd ou tirer avec les trapèzes.','Arrière des épaules et haut du dos.'],
+ 'Face pull':['Poulie à hauteur du visage, corde tenue à deux mains, posture stable.','Tire la corde vers le visage en écartant les mains et en gardant les coudes hauts.','Souffle en tirant, inspire au retour.','Cambrer le dos ou tirer vers la poitrine.','Arrière des épaules et muscles stabilisateurs des omoplates.'],
+ 'Curl biceps haltères':['Debout, coudes près du corps, paumes vers l’avant, épaules relâchées.','Plie les coudes pour monter les haltères puis redescends sans balancer.','Souffle en montant, inspire en descendant.','Balancer le dos ou avancer les coudes.','Biceps et brachial.'],
+ 'Curl à la barre EZ':['Debout, prise confortable sur la barre EZ, coudes près du buste.','Plie les coudes pour monter la barre puis contrôle la descente.','Souffle en montant, inspire en descendant.','Donner un coup de bassin ou casser les poignets.','Biceps et avant-bras.'],
+ 'Extension triceps à la poulie':['Debout face à la poulie, coudes collés au corps, épaules basses.','Tends les avant-bras vers le bas puis remonte jusqu’à environ 90 degrés.','Souffle en tendant, inspire au retour.','Écarter les coudes ou utiliser l’élan du buste.','Triceps.'],
+ 'Extension triceps au-dessus de la tête':['Debout ou assis, bras au-dessus de la tête, coudes orientés vers l’avant.','Plie les coudes pour descendre la charge derrière la tête puis tends les bras.','Inspire en descendant, souffle en tendant.','Écarter fortement les coudes ou cambrer le dos.','Triceps, surtout longue portion.'],
+ 'Presse à cuisses':['Dos et bassin en appui, pieds largeur de hanches sur la plateforme.','Déverrouille les sécurités, fléchis les genoux dans une amplitude sans douleur puis repousse sans verrouiller.','Inspire en descendant, souffle en poussant.','Décoller le bassin ou descendre au-delà de ton amplitude confortable.','Quadriceps et fessiers.'],
+ 'Leg curl assis':['Axe du genou aligné avec la machine, coussin juste au-dessus des chevilles.','Ramène les talons sous le siège puis contrôle le retour.','Souffle en fléchissant, inspire au retour.','Laisser retomber la charge ou régler la machine de travers.','Ischio-jambiers.'],
+ 'Leg extension':['Axe du genou aligné avec la machine, coussin devant le bas du tibia.','Tends les jambes dans une amplitude confortable puis redescends lentement.','Souffle en tendant, inspire au retour.','Forcer en cas de douleur au genou ou donner des coups.','Quadriceps.'],
+ 'Squat au poids du corps':['Pieds stables, largeur confortable, buste gainé et regard devant.','Recule les hanches et fléchis les genoux dans une amplitude indolore, puis remonte.','Inspire en descendant, souffle en remontant.','Laisser les genoux s’effondrer vers l’intérieur ou forcer une profondeur douloureuse.','Quadriceps, fessiers et gainage.'],
+ 'Soulevé de terre roumain':['Pieds largeur de hanches, genoux légèrement fléchis, charge près des cuisses.','Recule les hanches en gardant le dos neutre, descends jusqu’à sentir les ischios puis redresse-toi.','Inspire en descendant, souffle en remontant.','Arrondir le dos ou éloigner la charge des jambes.','Ischio-jambiers, fessiers et dos.'],
+ 'Hip thrust':['Haut du dos appuyé, pieds au sol, charge protégée sur le bassin.','Pousse dans les talons pour monter le bassin, serre les fessiers puis redescends.','Souffle en montant, inspire en descendant.','Hyperétendre le bas du dos en haut du mouvement.','Fessiers et ischio-jambiers.'],
+ 'Gainage planche':['Avant-bras au sol, coudes sous les épaules, corps aligné.','Contracte abdos et fessiers et maintiens la position en respirant.','Respire régulièrement sans bloquer l’air.','Creuser le dos ou monter les fesses trop haut.','Abdominaux, épaules et muscles profonds.'],
+ 'Crunch au sol':['Allongé sur le dos, genoux fléchis, pieds au sol, mains légères près des tempes.','Enroule doucement les épaules vers le bassin puis redescends sans tirer la nuque.','Souffle en montant, inspire en redescendant.','Tirer sur la tête ou chercher à s’asseoir complètement.','Grand droit de l’abdomen.'],
+ 'Vélo stationnaire':['Règle la selle pour garder une légère flexion du genou en bas du pédalage.','Pédale régulièrement à résistance modérée, épaules relâchées.','Respire de façon régulière et contrôlée.','Selle trop basse ou résistance qui provoque une douleur au genou.','Cardio, quadriceps et fessiers.'],
+ 'Marche inclinée':['Sur tapis, commence à plat puis augmente doucement l’inclinaison selon tes sensations.','Marche à petits pas réguliers, sans t’accrocher fortement aux poignées.','Respire régulièrement, tu dois pouvoir parler.','Inclinaison trop forte, foulées excessives ou douleur au genou.','Cardio, fessiers et mollets.']
+};
+const genericByGroup={
+'Dos':['Buste stable, épaules basses et colonne neutre.','Effectue le tirage en initiant le mouvement avec les coudes, puis contrôle le retour.','Souffle pendant l’effort, inspire au retour.','Élan du buste, épaules remontées ou dos arrondi.','Grand dorsal et muscles du haut du dos.'],
+'Pectoraux':['Installe-toi avec les épaules stables et les poignets alignés.','Réalise la poussée ou l’écarté lentement, puis contrôle le retour.','Souffle pendant l’effort, inspire au retour.','Rebondir, verrouiller brutalement les coudes ou cambrer excessivement.','Pectoraux, avec participation des triceps et épaules selon le mouvement.'],
+'Jambes':['Place les pieds de façon stable et garde les genoux dans l’axe des orteils.','Travaille dans une amplitude confortable et contrôle les deux phases.','Souffle pendant l’effort, inspire au retour.','Forcer malgré une douleur au genou ou perdre l’alignement.','Quadriceps et/ou ischio-jambiers selon l’exercice.'],
+'Fessiers':['Garde le bassin stable, le tronc gainé et une amplitude confortable.','Contracte les fessiers pendant la phase active puis reviens lentement.','Souffle pendant l’effort, inspire au retour.','Cambrer le bas du dos ou utiliser l’élan.','Fessiers et muscles stabilisateurs des hanches.'],
+'Biceps':['Garde les coudes près du corps et les épaules relâchées.','Plie les coudes sans balancer le buste, puis contrôle la descente.','Souffle en contractant, inspire au retour.','Donner de l’élan ou avancer les coudes.','Biceps et brachial.'],
+'Triceps':['Stabilise les épaules et garde les coudes dans une position confortable.','Tends les coudes sans mouvement parasite de l’épaule, puis contrôle le retour.','Souffle en tendant, inspire au retour.','Écarter les coudes ou cambrer le dos.','Triceps.'],
+'Épaules':['Garde le tronc gainé et les épaules loin des oreilles.','Déplace les bras dans une amplitude confortable et maîtrise le retour.','Souffle pendant l’effort, inspire au retour.','Hausser les épaules ou prendre de l’élan.','Deltoïdes et muscles stabilisateurs.'],
+'Abdominaux':['Place le bassin de façon neutre et contracte doucement la sangle abdominale.','Effectue le mouvement sans tirer sur la nuque et en gardant le contrôle.','Expire pendant la contraction, inspire au relâchement.','Bloquer la respiration ou tirer sur la nuque.','Sangle abdominale.'],
+'Cardio':['Règle l’équipement et adopte une posture confortable.','Commence doucement puis maintiens une intensité modérée et régulière.','Respire de façon continue, sans chercher à être à bout de souffle.','Augmenter trop vite la résistance ou ignorer une douleur.','Système cardiovasculaire et muscles sollicités par l’activité.']
+};
+function demoFor(name,group){return demoData[name]||genericByGroup[group]||['Adopte une posture stable et confortable.','Effectue le mouvement lentement et contrôle le retour.','Souffle pendant l’effort et inspire au retour.','Élan, amplitude forcée ou douleur.','Muscles indiqués par le nom de l’exercice.']}
+window.openExerciseDemo=function(name,group){const d=demoFor(name,group);document.getElementById('exerciseDemoTitle').textContent=name;document.getElementById('exerciseDemoStart').textContent=d[0];document.getElementById('exerciseDemoMove').textContent=d[1];document.getElementById('exerciseDemoBreath').textContent=d[2];document.getElementById('exerciseDemoAvoid').textContent=d[3];document.getElementById('exerciseDemoMuscles').textContent=d[4];document.getElementById('exerciseDemoModal').style.display='block';document.body.style.overflow='hidden'};
+window.closeExerciseDemo=function(){const m=document.getElementById('exerciseDemoModal');if(m)m.style.display='none';document.body.style.overflow=''};
+function decorateLibrary(){document.querySelectorAll('#strengthExerciseLibraryList .exercise-library-item').forEach(row=>{if(row.querySelector('.exercise-demo-btn'))return;const title=row.querySelector('strong')?.textContent||'';const group=row.dataset.group||'';const btn=document.createElement('button');btn.type='button';btn.className='exercise-demo-btn';btn.textContent='▶ Voir la démonstration';btn.onclick=e=>{e.preventDefault();e.stopPropagation();openExerciseDemo(title,group)};row.appendChild(btn);row.style.flexWrap='wrap'})}
+if(typeof originalLibraryRender==='function'){window.renderStrengthLibrary=function(){originalLibraryRender();decorateLibrary()};}
+if(typeof originalStartSession==='function'){window.startStrengthSession=function(i){originalStartSession(i);document.querySelectorAll('#strengthLive .exercise').forEach(card=>{if(card.querySelector('.exercise-demo-btn'))return;const title=card.querySelector('strong')?.textContent?.trim()||'';if(!title||/Échauffement|Renforcement musculaire|Cardio de fin|Retour au calme|Récupération entre/.test(title))return;const match=window.strengthLibrary?.find(x=>x[1]===title);const btn=document.createElement('button');btn.type='button';btn.className='exercise-demo-btn';btn.textContent='▶ Voir la démonstration';btn.onclick=()=>openExerciseDemo(title,match?match[2]:'');card.appendChild(btn)})};}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeExerciseDemo()});
+if(typeof window.renderStrengthLibrary==='function')window.renderStrengthLibrary();
+})();
+</script>
 </body></html>
